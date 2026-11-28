@@ -11,11 +11,14 @@
   </div>
   {%- endif %}
   <div class="project-card__body">
-    <p class="project-card__meta">{{ p.year }}</p>
+    <p class="project-card__meta">{{ p.meta }}</p>
     <{{ heading }} class="project-card__title">{{ p.name }}</{{ heading }}>
     <p>{{ p.summary }}</p>
     {%- if include.detail %}
-    <p class="project-card__contribution"><strong>My part.</strong> {{ p.contribution }}</p>
+    <div class="project-card__contribution">
+      <h4 class="project-card__label">My contribution</h4>
+      <p>{{ p.contribution }}</p>
+    </div>
     {%- endif %}
     <ul class="tags" aria-label="Built with">
       {%- for t in p.stack %}<li>{{ t }}</li>{% endfor %}

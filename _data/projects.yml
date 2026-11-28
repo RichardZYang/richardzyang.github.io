@@ -2,18 +2,24 @@
 #
 # `featured: true` shows a project on the homepage as well as /work/.
 # `image` is optional; cards without one get a typographic treatment.
-# `contribution` should say what *I* did, and whether it was a team effort.
+# `meta` is the small line above the title: where it was made, team size.
+# `summary` says what the project is and who it's for (homepage and /work/).
+# `contribution` says what *I* did and what it made possible (/work/ only).
+#   Keep it to what the records support; the project's features belong in
+#   `summary`, not here. `stack` describes the project, not just my part.
 
 - slug: adsoc
   name: UNSW Adventure Society website
-  year: 2024–25
+  meta: Society website · 2024–25
   summary: >-
-    The society's public site: events, memberships and sponsors, edited by
-    non-technical committee members through Prismic.
+    The public home of UNSW's Adventure Society, where students find upcoming
+    trips and events, sign up as members and see the society's sponsors.
   contribution: >-
-    Maintained and extended it as VP Operations. Built slice-based Next.js
-    components, fixed the Prismic and Vercel deployment, and replaced manual
-    bank transfers with a Stripe membership checkout.
+    As Vice President, Operations, I maintained and extended the existing
+    site. I built slice-based Next.js components on Prismic content models so
+    committee members could update pages without touching code, and
+    documented it for the next committee. I also introduced Stripe for
+    membership payments, replacing manual bank transfers.
   stack: [Next.js, Prismic, Stripe, Vercel]
   image: /assets/images/work/adsoc-site.jpg
   image_alt: The Adventure Society website's events page, with illustrated posters for a ski trip, City2Surf and paddle boarding.
@@ -25,17 +31,17 @@
 
 - slug: earnit
   name: EarnIt
-  year: Hackathon
+  meta: UNIHACK 2025 · Team of five
   summary: >-
-    A Chrome extension that blocks distracting sites until you earn minutes
-    back with push-ups, pull-ups, meditation or a Duolingo session. A
-    "productivity buddy" is the only person who can lift the block.
+    A Chrome extension that blocks distracting websites until you earn time
+    back with exercise, meditation or a bit of learning. A chosen
+    “productivity buddy” can also override the block.
   contribution: >-
-    Hackathon team of five. I worked on MoveNet pose estimation in
-    TensorFlow.js to verify push-ups and pull-ups in real time, and on
-    Chrome's Storage, WebRequest and History APIs to keep each person's rules
-    and suggest sites to block.
-  stack: [JavaScript, TensorFlow.js, MoveNet, Chrome Extensions, HTML/CSS]
+    I applied the MoveNet pose-estimation model through TensorFlow.js so
+    push-ups and pull-ups are counted on the webcam: time is earned by doing
+    the reps, not ticking a box. I also built suggestions for which sites to
+    block, drawn from the user's browsing history.
+  stack: [JavaScript, TensorFlow.js, MoveNet, Chrome extension]
   image: /assets/images/work/earnit.jpg
   image_alt: The EarnIt extension popup, listing blocked sites, minutes available and suggested sites to block.
   image_fit: contain
@@ -46,31 +52,33 @@
 
 - slug: torchweaver
   name: TorchWeaver
-  year: UNSW capstone
+  meta: UNSW capstone · Team project
   summary: >-
-    A visual, no-code neural network designer. Drag layers onto a canvas,
-    connect them, and export runnable PyTorch code.
+    A visual designer for neural-network architectures. Arrange layers on a
+    canvas, connect and configure them, then export runnable PyTorch code,
+    without writing the model by hand.
   contribution: >-
-    Team capstone project, graded 96%. I built the React Flow canvas (layer
-    palette, node configuration panels, connection editing) with real-time
-    validation that stops invalid graphs, and integrated Auth0 with the
-    Django REST API so designs autosave to PostgreSQL.
-  stack: [React, React Flow, Django REST, PostgreSQL, Auth0]
+    I worked on accounts and saving: connecting Auth0 login across the React
+    front end and Django REST API, sending access tokens with requests and
+    mapping each Auth0 identity to a Django user so designs are tied to their
+    owner. I also built debounced autosave and dashboard thumbnails, so
+    designs reopen where you left them.
+  stack: [React, React Flow, Django REST, Auth0, PyTorch]
   links: []
   featured: true
 
 - slug: uplift
   name: UpLift
-  year: Hackathon
+  meta: CSESoc × DevSoc Flagship Hackathon 2024 · Team of four
   summary: >-
-    A social fitness app where completing your workouts levels up an in-game
-    character. Join a clan with friends and compete against other clans.
+    A social fitness prototype where finishing a workout levels up your
+    in-game character. Join a clan with friends and climb the ranks against
+    other clans.
   contribution: >-
-    Hackathon team of four, and our first full-stack project. I built the
-    backend: managing the server, implementing the API endpoints and
-    integrating the database, in Python (Flask) with PocketBase on SQLite.
-    Teammates built the Next.js front end.
-  stack: [Python, Flask, PocketBase, SQLite, Next.js]
+    My focus was the backend. I wrote API endpoints in Python and integrated
+    them with the PocketBase database that holds the app's data. Teammates
+    built the Next.js front end and also worked on the API.
+  stack: [Next.js, Python, Flask, PocketBase]
   image: /assets/images/work/uplift.jpg
   image_alt: UpLift's home screen with Create Clan, Join Clan and Open Chat buttons.
   image_fit: contain

@@ -12,7 +12,7 @@ redirect_from:
   <header class="page-intro">
     <p class="eyebrow">Work</p>
     <h1>Things I've built, and what I did on each.</h1>
-    <p class="lead">Rally is the project I'm putting the most into. Below it are society, hackathon and university projects, each with what I contributed and who I built it with.</p>
+    <p class="lead">Rally is the project I'm putting the most into. The others come from a student society, hackathons and university, and each one taught me something different about building for people.</p>
   </header>
 
   <section class="rally-row" aria-labelledby="rally-heading">
@@ -36,9 +36,9 @@ redirect_from:
   <section class="section" aria-labelledby="projects-heading">
     <div class="section-head">
       <h2 id="projects-heading">Other projects</h2>
-      <p class="section-head__lead">Team efforts are marked as such, and "My part" is what I personally did.</p>
+      <p class="section-head__lead">Most of these were built with a team. Each card covers what the project does, then what I worked on.</p>
     </div>
-    <div class="card-grid">
+    <div class="card-grid card-grid--pairs">
       {%- for p in site.data.projects %}
         {% include project-card.html project=p detail=true %}
       {%- endfor %}

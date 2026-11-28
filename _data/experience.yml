@@ -28,8 +28,8 @@ roles:
       Ran operations and marketing with the executive for a society of 700+
       members, and looked after its website.
     points:
-      - Built slice-based Next.js components and fixed Prismic and Vercel deployment issues so committee members could edit the site themselves.
-      - Replaced manual bank transfers with a Stripe membership checkout, which brought in more than $7,000.
+      - Built slice-based Next.js components on Prismic content models so committee members could update the site themselves, fixed Prismic and Vercel deployment issues, and documented it for the next committee.
+      - Introduced Stripe for membership payments, replacing manual bank transfers.
       - Led a 40-person internal team of directors and subcommittees across marketing, social media and merchandise.
 
   - title: Founder
