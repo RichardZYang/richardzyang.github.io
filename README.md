@@ -18,13 +18,13 @@ JEKYLL_ENV=production bundle exec jekyll build && python3 -m http.server -d _sit
 
 | What | File |
 | --- | --- |
-| Name, email, CV path, nav, social links | `_data/profile.yml` |
+| Name, email, nav, social links | `_data/profile.yml` |
 | Projects on Work and the homepage | `_data/projects.yml` |
 | Roles, education, skills, volunteering | `_data/experience.yml` |
 | Creator intro, themes and curated posts | `_data/creator.yml` |
 | Homepage | `index.html` |
 | Work / Rally case study | `work/index.html`, `work/rally/index.html` |
-| Content, About, CV | `content/index.html`, `about/index.html`, `cv/index.html` |
+| Content, About | `content/index.html`, `about/index.html` |
 | Header, footer, cards, icons | `_includes/` |
 | All styles (tokens at the top) | `assets/css/site.css` |
 | Images | `assets/images/{photos,work,rally,og,icons}` |
@@ -37,13 +37,12 @@ the card gets a typographic panel. Say what *you* did in `contribution`, and
 whether it was a team project.
 
 **Update experience.** Edit `_data/experience.yml`. `period` is free text, so
-use whatever is accurate ("From April 2025", "2025 – 2026"). Keep it in step
-with the CV.
+use whatever is accurate ("From April 2025", "2025 – 2026"). An optional `link`
+turns the organisation's name into a link.
 
-**Replace the CV.** Put the new PDF in `cv/` and point `cv:` in
-`_data/profile.yml` at it. Every download button follows. Leave old PDFs in
-place so existing links keep working; add them to the `sitemap: false` list in
-`_config.yml`.
+The CV is deliberately not published. If you want it back, add the PDF under
+`cv/`, link to it from the About page, and remove `/cv/` from the About page's
+`redirect_from`.
 
 **Add curated posts.** In `_data/creator.yml`, add entries under `posts:` (the
 format is in the comment at the top of that file). Save a still for each post
@@ -70,9 +69,9 @@ the first screen, and write alt text that says what the picture shows.
 
 ## Old URLs
 
-`/projects/` redirects to `/work/` and `/about_me/` to `/about/`, via
-`redirect_from` in those pages' front matter. `/cv/` and every PDF in `cv/` are
-unchanged.
+`/projects/` redirects to `/work/`, and `/about_me/` and `/cv/` redirect to
+`/about/`, via `redirect_from` in those pages' front matter. The old resume
+PDFs have been removed, so their URLs now return the 404 page.
 
 ## Credits
 

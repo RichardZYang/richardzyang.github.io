@@ -27,13 +27,15 @@
   name: EarnIt
   year: Hackathon
   summary: >-
-    A Chrome extension that blocks distracting sites until you earn time back
-    with a real-world challenge, like a set of push-ups checked by your webcam.
+    A Chrome extension that blocks distracting sites until you earn minutes
+    back with push-ups, pull-ups, meditation or a Duolingo session. A
+    "productivity buddy" is the only person who can lift the block.
   contribution: >-
-    Built with a team of five. Used MoveNet pose estimation in TensorFlow.js
-    to verify push-ups and pull-ups, and Chrome's Storage, WebRequest and
-    History APIs to keep rules and suggest sites to block.
-  stack: [JavaScript, TensorFlow.js, Chrome Extensions]
+    Hackathon team of five. I worked on MoveNet pose estimation in
+    TensorFlow.js to verify push-ups and pull-ups in real time, and on
+    Chrome's Storage, WebRequest and History APIs to keep each person's rules
+    and suggest sites to block.
+  stack: [JavaScript, TensorFlow.js, MoveNet, Chrome Extensions, HTML/CSS]
   image: /assets/images/work/earnit.jpg
   image_alt: The EarnIt extension popup, listing blocked sites, minutes available and suggested sites to block.
   image_fit: contain
@@ -61,12 +63,16 @@
   name: UpLift
   year: Hackathon
   summary: >-
-    A social web app that turns personal health goals into gamified progress,
-    with friends keeping each other accountable.
-  contribution: Built with a team of three.
-  stack: [Web app]
+    A social fitness app where completing your workouts levels up an in-game
+    character. Join a clan with friends and compete against other clans.
+  contribution: >-
+    Hackathon team of four, and our first full-stack project. I built the
+    backend: managing the server, implementing the API endpoints and
+    integrating the database, in Python (Flask) with PocketBase on SQLite.
+    Teammates built the Next.js front end.
+  stack: [Python, Flask, PocketBase, SQLite, Next.js]
   image: /assets/images/work/uplift.jpg
-  image_alt: UpLift's main screen showing a user's goals and progress.
+  image_alt: UpLift's home screen with Create Clan, Join Clan and Open Chat buttons.
   image_fit: contain
   links:
     - label: Devpost

@@ -33,15 +33,6 @@ defaults:
     values:
       layout: default
       image: /assets/images/og/richard-yang.jpg
-  # Older CVs stay at their URLs for existing links, but aren't advertised
-  - scope:
-      path: cv/RichardYang_resume.pdf
-    values:
-      sitemap: false
-  - scope:
-      path: cv/RichardZYang_resume.pdf
-    values:
-      sitemap: false
 
 permalink: pretty
 

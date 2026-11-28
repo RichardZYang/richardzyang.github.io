@@ -1,8 +1,15 @@
 # Professional experience, leadership and education, newest first.
-# Keep this in step with the CV in /cv/. `period` is free text, so it can say
-# "From April 2025", "2024 – 2025" or anything else that is accurate.
+# `period` is free text, so it can say "From April 2025", "2024 – 2025" or
+# anything else that is accurate. `link` (optional) turns the org name into a
+# link that opens in a new tab.
 
 roles:
+  - title: Graduate Software Engineer (incoming)
+    org: one of Australia's largest companies
+    period: Starting 2027
+    summary: >-
+      Joining a graduate software engineering program in 2027.
+
   - title: Junior Software Developer
     org: Boomerang Studios
     period: From April 2025
@@ -33,9 +40,7 @@ roles:
       collectibles, with 500+ sales so far.
     points:
       - Handle sourcing, branding, fulfilment, the online storefront and customer messages, with a small team.
-    link:
-      label: ARCA
-      url: https://www.arcacollab1.com/about-us
+    link: https://www.arcacollab1.com/about-us
 
 education:
   - title: Bachelor of Science (Computer Science)

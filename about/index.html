@@ -6,6 +6,7 @@ description: >-
 permalink: /about/
 redirect_from:
   - /about_me/
+  - /cv/
 ---
 {%- assign profile = site.data.profile -%}
 {%- assign exp = site.data.experience -%}
@@ -27,21 +28,19 @@ redirect_from:
   </header>
 
   <section class="section section--rule" id="experience" aria-labelledby="experience-heading">
-    <div class="section-head section-head--split">
+    <div class="section-head">
       <h2 id="experience-heading">Experience</h2>
-      <a class="text-link" href="{{ profile.cv | relative_url }}" download>Download CV (PDF) {% include icon.html name="download" %}</a>
     </div>
     <ol class="timeline">
       {%- for r in exp.roles %}
       <li>
         <p class="timeline__when">{{ r.period }}</p>
         <div>
-          <h3>{{ r.title }} <span>· {{ r.org }}</span></h3>
+          <h3>{{ r.title }} <span>· {% if r.link %}<a href="{{ r.link }}" target="_blank" rel="noopener">{{ r.org }}<span class="visually-hidden"> (opens in a new tab)</span></a>{% else %}{{ r.org }}{% endif %}</span></h3>
           <p>{{ r.summary }}</p>
           {%- if r.points %}
           <ul>{% for pt in r.points %}<li>{{ pt }}</li>{% endfor %}</ul>
           {%- endif %}
-          {%- if r.link %}<a class="text-link" href="{{ r.link.url }}" rel="noopener">{{ r.link.label }} {% include icon.html name="external" %}</a>{% endif %}
         </div>
       </li>
       {%- endfor %}
@@ -81,9 +80,9 @@ redirect_from:
     <div class="split">
       <div class="prose">
         <h2 id="arca-heading">ARCA</h2>
-        <p>ARCA is my reselling business. I source high-demand sneakers, apparel and collectibles and sell them to people who care about them as much as I do. With a small team, I handle the branding, product photos, online storefront, fulfilment and customer messages.</p>
+        <p><a href="https://www.arcacollab1.com/about-us" target="_blank" rel="noopener">ARCA</a><span class="visually-hidden"> (opens in a new tab)</span> is my reselling business. I source high-demand sneakers, apparel and collectibles and sell them to people who care about them as much as I do. With a small team, I handle the branding, product photos, online storefront, fulfilment and customer messages.</p>
         <p>It's where I learnt to put the customer first: a good photo, a fast reply, a well-packed box.</p>
-        <p><a class="text-link" href="https://www.arcacollab1.com/about-us" rel="noopener">ARCA's website {% include icon.html name="external" %}</a> <a class="text-link" href="https://www.instagram.com/arcasyd/" rel="noopener">@arcasyd on Instagram {% include icon.html name="external" %}</a></p>
+        <p><a class="text-link" href="https://www.instagram.com/arcasyd/" rel="noopener">@arcasyd on Instagram {% include icon.html name="external" %}</a></p>
       </div>
       <img src="{{ '/assets/images/photos/arca-grid.jpg' | relative_url }}" width="760" height="1004" loading="lazy" decoding="async" style="max-width: 380px; margin-inline: auto;"
            alt="A grid of ARCA's Instagram posts showing Nike Dunks, Air Jordans and other sneakers.">
