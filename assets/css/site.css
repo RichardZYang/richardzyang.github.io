@@ -400,7 +400,17 @@ main:focus { outline: none; }
   overflow: hidden;
 }
 .post-card__media { position: relative; display: block; }
-.post-card img { aspect-ratio: 4 / 5; width: 100%; object-fit: cover; background: var(--paper-deep); }
+.post-card img { aspect-ratio: 3 / 4; width: 100%; height: auto; object-fit: cover; background: var(--paper-deep); }
+.post-card__play {
+  position: absolute; right: 0.75rem; bottom: 0.75rem;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  background: rgb(16 15 13 / 72%);
+}
+.post-card__play::after {
+  content: ""; position: absolute; left: 52%; top: 50%; transform: translate(-50%, -50%);
+  border-style: solid; border-width: 0.45rem 0 0.45rem 0.75rem;
+  border-color: transparent transparent transparent #fff;
+}
 .post-card__badge {
   position: absolute; left: 0.75rem; top: 0.75rem;
   display: inline-flex; align-items: center; gap: 0.35rem;
@@ -416,7 +426,6 @@ main:focus { outline: none; }
 }
 .post-card__title { font-family: var(--font-display); font-weight: 560; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
 .post-card__context { color: var(--ink-soft); font-size: 0.95rem; }
-.post-card__note { color: var(--muted); font-size: 0.82rem; font-style: italic; }
 .post-card a:hover .post-card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
 .post-card a:hover { border-color: var(--ink); }
 

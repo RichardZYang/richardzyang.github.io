@@ -9,15 +9,14 @@ no embeds, no autoplay, nothing loaded from Instagram or TikTok.
   <li class="post-card">
     <a href="{{ post.url }}" rel="noopener">
       <span class="post-card__media">
-        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}" loading="lazy" decoding="async"{% if post.image_position %} style="object-position: {{ post.image_position }}"{% endif %}>
-        <span class="post-card__badge">{% include icon.html name=post.platform %}{{ platform }}</span>
+        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}" loading="lazy" decoding="async"{% if post.image_width %} width="{{ post.image_width }}" height="{{ post.image_height }}"{% endif %}{% if post.image_position %} style="object-position: {{ post.image_position }}"{% endif %}>
+        <span class="post-card__badge">{% include icon.html name=post.platform %}{{ platform }}{% if post.kind == "photo" %} · Photos{% else %} · Video{% endif %}</span>{% if post.kind != "photo" %}<span class="post-card__play" aria-hidden="true"></span>{% endif %}
       </span>
       <span class="post-card__body">
         <span class="post-card__meta">{{ post.theme }}{% if post.date %} · {{ post.date }}{% endif %}</span>
         <span class="post-card__title">{{ post.title }}<span class="visually-hidden"> (opens on {{ platform }})</span></span>
         <span class="post-card__context">{{ post.context }}</span>
-        {%- if post.poster_note %}<span class="post-card__note">{{ post.poster_note }}</span>{% endif %}
-      </span>
+              </span>
     </a>
   </li>
   {%- endfor %}

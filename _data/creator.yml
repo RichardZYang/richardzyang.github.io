@@ -4,11 +4,12 @@
 # (once there are at least three); all of them appear on /content/.
 # For each post:
 #   - `image` is the post's own poster frame, saved to assets/images/posts/
-#     (about 640px wide, location data stripped). If you can't get the frame,
-#     use a genuine photo or screenshot and set `poster_note` to say so.
+#     (no wider than the source, location data stripped). Only use a cover
+#     that belongs to that exact post; set image_width/image_height to match.
 #   - `title` is an editorial title. `context` says what the post is about,
 #     based only on what the post shows or its caption says.
-#   - `platform` is instagram or tiktok. `date` is optional.
+#   - `platform` is instagram or tiktok; `kind` is video or photo (sets the
+#     badge). `date` is optional. Pair each image with its own post only.
 #
 # THEMES are the short topic list on /content/, and the homepage fallback
 # when there are fewer than three posts.
@@ -20,48 +21,74 @@ intro: >-
 posts:
   - title: Introducing Rally
     platform: tiktok
+    kind: video
     url: https://www.tiktok.com/@richardzyang/video/7700507260119829780
     theme: Building
     context: The app I'm building to get a group chat from "are we down?" to a locked-in game.
-    image: /assets/images/rally/landing-mobile.jpg
-    image_alt: Rally's illustration of a team of mates, from its homepage.
-    image_position: center bottom
-    poster_note: Picture is Rally's homepage, not a frame from the video.
+    image: /assets/images/posts/rally-introduction.jpg
+    image_width: 405
+    image_height: 720
+    image_alt: Me talking to camera at my desk, with a Rally summary card on screen showing a midweek soccer game, 12 players, $15 each and the venue.
+    image_position: center 60%
+
+  - title: Why ARCA?
+    platform: tiktok
+    kind: video
+    url: https://www.tiktok.com/@richardzyang/video/7693496578148994325
+    theme: ARCA
+    context: "What sits behind ARCA, mapped out on screen: stock, resources, connections and references."
+    image: /assets/images/posts/why-arca.jpg
+    image_width: 503
+    image_height: 720
+    image_alt: Me talking to camera beneath a diagram linking stock, resources, connections and references to ARCA.
+    image_position: center top
+
+  - title: "The #1 must-do in Vietnam"
+    platform: tiktok
+    kind: video
+    url: https://www.tiktok.com/@richardzyang/video/7706119640006626580
+    theme: Travel
+    context: A clothing market stacked floor to ceiling with jackets, and my top tip for anyone visiting Vietnam.
+    image: /assets/images/posts/vietnam-market.jpg
+    image_width: 405
+    image_height: 720
+    image_alt: Two people in a busy clothing-market stall hung with jackets, with the text "#1 must do in Vietnam".
+    image_position: center 45%
 
   - title: Week 5 check-in
     platform: instagram
+    kind: video
     url: https://www.instagram.com/richardzyang/reel/DfQ2_S3BHYV/
     theme: Training
     date: 2 Nov 2026
     context: A progress update five weeks into getting fitter, filmed from the car.
     image: /assets/images/posts/week-5.jpg
+    image_width: 640
+    image_height: 1136
     image_alt: Me in a training singlet talking to camera from the driver's seat.
 
-  - title: "The #1 must-do in Vietnam"
-    platform: instagram
-    url: https://www.instagram.com/richardzyang/reel/DfhG2Och_3M/
-    theme: Travel
-    date: 9 Nov 2026
-    context: Haggling my way through a market packed with outdoor jackets. “Please boss best price.”
-    image: /assets/images/posts/market-reel.jpg
-    image_alt: Me grinning in a crowded market stall hung with puffer jackets, with the text "#1 must do in Vietnam".
-
-  - title: Guaranteed returns
-    platform: instagram
-    url: https://www.instagram.com/richardzyang/reel/DegYCZNB5jI/
-    theme: ARCA
-    date: 15 Oct 2026
-    context: A talk-to-camera reel about reselling, posted together with @arcasyd.
-    image: /assets/images/posts/guaranteed-returns.jpg
-    image_alt: Me in a cap talking to camera at home, holding a small tin in each hand.
+  - title: Reselling saved my career
+    platform: tiktok
+    kind: video
+    url: https://www.tiktok.com/@richardzyang/video/7698610107197721862
+    theme: Reselling
+    context: A talk-to-camera reflection on what reselling has meant for me, sneaker in hand.
+    image: /assets/images/posts/career-reflection.jpg
+    image_width: 405
+    image_height: 720
+    image_alt: Me in a beanie holding a sneaker, beneath an on-screen card reading "Reselling saved my career."
+    image_position: center top
 
   - title: China photo dump
     platform: instagram
+    kind: photo
     url: https://www.instagram.com/richardzyang/p/DfElP2WAQHp/
     theme: Travel
     date: 29 Oct 2026
     context: A carousel from a trip through China, opening on a mountain street strung with prayer flags.
     image: /assets/images/posts/china-dump.jpg
+    image_width: 720
+    image_height: 960
     image_alt: Me standing with arms crossed on a stone street under strings of colourful prayer flags, mountains behind.
 
 themes:
