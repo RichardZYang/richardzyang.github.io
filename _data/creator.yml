@@ -20,10 +20,11 @@ intro: >-
 
 posts:
   - title: Introducing Rally
-    platform: tiktok
+    platform: instagram
     kind: video
-    url: https://www.tiktok.com/@richardzyang/video/7700507260119829780
+    url: https://www.instagram.com/richardzyang/reel/De6NfY2BM-V/
     theme: Building
+    date: 25 Oct 2026
     context: The app I'm building to get a group chat from "are we down?" to a locked-in game.
     image: /assets/images/posts/rally-introduction.jpg
     image_width: 405
@@ -44,10 +45,11 @@ posts:
     image_position: center top
 
   - title: "The #1 must-do in Vietnam"
-    platform: tiktok
+    platform: instagram
     kind: video
-    url: https://www.tiktok.com/@richardzyang/video/7706119640006626580
+    url: https://www.instagram.com/richardzyang/reel/DfhG2Och_3M/
     theme: Travel
+    date: 9 Nov 2026
     context: A clothing market stacked floor to ceiling with jackets, and my top tip for anyone visiting Vietnam.
     image: /assets/images/posts/vietnam-market.jpg
     image_width: 405
@@ -56,11 +58,10 @@ posts:
     image_position: center 45%
 
   - title: Week 5 check-in
-    platform: instagram
+    platform: tiktok
     kind: video
-    url: https://www.instagram.com/richardzyang/reel/DfQ2_S3BHYV/
+    url: https://www.tiktok.com/@richardzyang/video/7703781204595658005
     theme: Training
-    date: 2 Nov 2026
     context: A progress update five weeks into getting fitter, filmed from the car.
     image: /assets/images/posts/week-5.jpg
     image_width: 640
@@ -68,10 +69,11 @@ posts:
     image_alt: Me in a training singlet talking to camera from the driver's seat.
 
   - title: Reselling saved my career
-    platform: tiktok
+    platform: instagram
     kind: video
-    url: https://www.tiktok.com/@richardzyang/video/7698610107197721862
+    url: https://www.instagram.com/richardzyang/reel/DetCAnFB1cO/
     theme: Reselling
+    date: 19 Oct 2026
     context: A talk-to-camera reflection on what reselling has meant for me, sneaker in hand.
     image: /assets/images/posts/career-reflection.jpg
     image_width: 405
