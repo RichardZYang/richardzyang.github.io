@@ -4,8 +4,7 @@
 # link that opens in a new tab.
 
 roles:
-  - title: Graduate Software Engineer (incoming)
-    org: Fortune Global 500 company
+  - title: Incoming Graduate Software Engineer
     period: Starting 2027
     summary: >-
       Joining a graduate software engineering program in 2027.
@@ -34,13 +33,13 @@ roles:
 
   - title: Founder
     org: ARCA
-    period: Ongoing
+    period: Ongoing · rebuilding
     summary: >-
       An independent brand sourcing and reselling sneakers, apparel and
-      collectibles, with 500+ sales so far.
+      collectibles, with 500+ sales. Currently being rebuilt.
     points:
       - Handle sourcing, branding, fulfilment, the online storefront and customer messages, with a small team.
-    link: https://www.arcacollab1.com/about-us
+    link: https://www.instagram.com/arcasyd/
 
 education:
   - title: Bachelor of Science (Computer Science)

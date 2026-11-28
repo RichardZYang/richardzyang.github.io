@@ -46,8 +46,9 @@ The CV is deliberately not published. If you want it back, add the PDF under
 
 **Add curated posts.** In `_data/creator.yml`, add entries under `posts:` (the
 format is in the comment at the top of that file). Save a still for each post
-in `assets/images/posts/`. Once there's at least one post, a post grid replaces
-the theme tiles on the homepage (first three) and appears on `/content/`. The
+in `assets/images/posts/`. Posts appear on `/content/` as soon as there's one;
+once there are three or more, the first three also replace the topic tiles on
+the homepage. The
 cards are static images that link out: no embeds, no autoplay, no third-party
 scripts.
 

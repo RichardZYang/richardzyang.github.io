@@ -15,8 +15,13 @@ body_class: page-case
       <p class="lead">Rally is a web app for organising casual sport and get-togethers. You send one link, everyone marks when they’re free, and you lock in the time. I started it in September 2026 and design, build and run it myself.</p>
       <div class="case-hero__actions">
         <a class="button button--rally" href="https://www.downtorally.com/" rel="noopener">Visit Rally {% include icon.html name="external" %}</a>
-        <a class="button button--ghost-rally" href="#decisions">Jump to engineering decisions</a>
       </div>
+      <nav class="case-jump" aria-label="On this page">
+        <span>Read by interest:</span>
+        <a href="#journey">How it works <span class="visually-hidden">(2-minute overview)</span></a>
+        <a href="#decisions">Engineering decisions</a>
+        <a href="#status">Where it's at</a>
+      </nav>
       <dl class="case-meta">
         <div><dt>My role</dt><dd>Solo: product, design, front end, database, deployment and testing</dd></div>
         <div><dt>Stack</dt><dd>Next.js (App Router), TypeScript, Tailwind, Supabase (Postgres, Auth, RLS, Storage), Vercel, Resend</dd></div>
@@ -70,7 +75,7 @@ body_class: page-case
       <figure>
         <img src="{{ '/assets/images/rally/discover-desktop.jpg' | relative_url }}" width="1600" height="1000" loading="lazy" decoding="async"
              alt="Rally's Discover page, blurred behind a 'Find your next Rally: log in to explore' prompt.">
-        <figcaption>Discover, logged out. Public games and games your mates are in sit behind a login, so private plans stay private.</figcaption>
+        <figcaption>Discover, logged out. Browsing needs an account, and Link only Rallies never appear in the feed. They're still open to anyone who has the link.</figcaption>
       </figure>
       <figure>
         <img src="{{ '/assets/images/rally/login-mobile.jpg' | relative_url }}" width="780" height="1688" loading="lazy" decoding="async"
@@ -126,21 +131,21 @@ body_class: page-case
         <summary><span class="decision__num">04</span><h3>Discovery through mates, up to two degrees</h3></summary>
         <div class="decision__body">
           <p>A "Mates &amp; their mates" Rally can be discovered by its members, their mates, and their mates' mates, and no further. Members are the organiser plus anyone with an account who hasn't declined. Only accepted connections count. Pending requests, shared events and social handles don't.</p>
-          <p>It's one SQL function, <code>discover_events</code>, that filters <em>before</em> it pages, so pages are always full and never repeat. Each card explains why it's there using only the viewer's own mates' names ("Sam is in"), so it never leaks who's connected to whom.</p>
+          <p>It's one SQL function, <code>discover_events</code>, that filters <em>before</em> it pages, so pages come back full and in a stable order. Each card explains why it's there using only the viewer's own mates' names ("Sam is in"), rather than revealing other people's connections.</p>
         </div>
       </details>
       <details class="decision">
         <summary><span class="decision__num">05</span><h3>Ownership and authorisation in the database</h3></summary>
         <div class="decision__body">
           <p>An event answers to its owner (and an admin) on any device. Older events from before accounts keep their organiser token and password until their creator links them, and that needs the original device's token, not the password, which may have been shared around.</p>
-          <p>A trigger stops an owner or a linked answer from moving to a different account, and a unique index allows one answer per account per event. The anonymous role can read nothing at all. The grants are listed in one migration, so the access model is visible in one place.</p>
+          <p>A trigger stops an owner or a linked answer from moving to a different account, and a unique index allows one answer per account per event. The anonymous role is granted no read access, and the grants live in one migration, so the access model can be reviewed in one place.</p>
         </div>
       </details>
       <details class="decision">
         <summary><span class="decision__num">06</span><h3>From "when are you free?" to "are you in?"</h3></summary>
         <div class="decision__body">
-          <p>Availability is stored as wall-clock time in the event's own timezone ("7pm at the venue"), so there's no daylight-saving maths to get wrong. Recommendations are duration-aware: a two-hour game is never suggested for a slot where people are only free for the first half.</p>
-          <p>Once a time is locked in, "I'm in" and "Can't make it" are stored as <strong>attendance against that exact time</strong>. Being free isn't treated as a yes. If the organiser moves the game, old answers stop counting rather than carrying over to a time nobody agreed to. People who are free but haven't said so are listed separately, so the organiser knows who to nudge.</p>
+          <p>Availability is stored as wall-clock time in the event's own timezone ("7pm at the venue"), which avoids converting between timezones or across daylight saving. Recommendations are duration-aware: a window only counts people who are free for every slot the game covers, not just its first half.</p>
+          <p>Once a time is locked in, "I'm in" and "Can't make it" are saved as <strong>attendance for that exact time</strong>, and an explicit answer always wins. Without one, anyone who had already marked the game's hours free counts as coming, so nobody is asked the same question twice. If the organiser moves the game, answers given for the old time stop counting instead of carrying over to a time nobody agreed to. The page and the database apply the same rule.</p>
         </div>
       </details>
     </div>
@@ -181,8 +186,8 @@ body_class: page-case
         <h2 id="lessons">What building it has taught me</h2>
         <ul>
           <li><strong>Where the link is opened matters as much as what's behind it.</strong> Designing for in-app browsers changed the login method, the guest model and how much fits on the first screen.</li>
-          <li><strong>Keep one source of truth for as long as you can.</strong> Locking in started as "the same availability, filtered to one window". It became its own attendance answer once "free" and "coming" clearly meant different things, and I made that change deliberately.</li>
-          <li><strong>Put access rules where they can't be skipped.</strong> Writing visibility and discovery as SQL functions with row-level security, and testing them against the real migrations, means the UI can't accidentally show something it shouldn't.</li>
+          <li><strong>Fix friction even if it means walking a decision back.</strong> Locking in started as "the same availability, filtered to one window". I then split attendance into its own answer, because "free" and "coming" aren't the same thing. That meant asking people who had already marked themselves free a second time, so being free now counts as in unless they say otherwise.</li>
+          <li><strong>Put access rules where they can't be skipped.</strong> Writing visibility and discovery as SQL functions with row-level security, and testing them against the real migrations, means those rules don't depend on every screen getting them right.</li>
           <li><strong>Honest limits beat clever ones.</strong> Old events whose creating device is gone stay link-only with their password. Guessing ownership from a name would have been friendlier and wrong.</li>
         </ul>
       </div>

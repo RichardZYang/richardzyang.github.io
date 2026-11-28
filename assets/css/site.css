@@ -332,6 +332,8 @@ main:focus { outline: none; }
   color: var(--rally-on-dark); padding-top: 0.2rem;
 }
 .rally-feature__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.rally-feature__more { margin: 1rem 0 0; }
+.rally-feature__more a { display: inline-flex; align-items: center; gap: 0.4em; min-height: 44px; font-weight: 550; }
 
 .rally-feature__media { position: relative; padding-bottom: 12%; }
 .shot { margin: 0; }
@@ -425,6 +427,7 @@ main:focus { outline: none; }
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
 }
 .project-card {
+  position: relative; /* keeps its visually-hidden labels inside the card */
   display: flex; flex-direction: column;
   background: var(--surface);
   border: 1px solid var(--line);
@@ -678,7 +681,9 @@ main:focus { outline: none; }
 .case-hero h1 em { font-style: normal; color: var(--rally-on-dark); }
 .case-hero .lead { color: #cfcfcb; }
 .case-hero .lead a { color: #fff; }
-.case-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 3rem; }
+.case-hero__actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 1.25rem; }
+.case-jump { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.1rem; margin-bottom: 2.75rem; font-size: 0.95rem; color: #bdbdb8; }
+.case-jump a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; }
 
 .case-meta {
   display: grid; gap: 1.25rem 2rem;
@@ -787,3 +792,29 @@ main:focus { outline: none; }
 .not-found { padding-block: clamp(4rem, 10vw, 8rem); }
 
 .page-intro .prose .lead { margin-bottom: 1.1em; }
+
+/* Phones: long card sets become swipeable rows so the page stays short. */
+@media (max-width: 599px) {
+  .theme-grid,
+  .card-grid--swipe {
+    display: flex;
+    gap: 0.85rem;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 0.25rem var(--gutter) 1rem;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+  .theme-grid > li,
+  .card-grid--swipe > * {
+    flex: 0 0 82%;
+    scroll-snap-align: start;
+  }
+  .theme-tile { min-height: 22rem; }
+  .theme-tile--text { min-height: 22rem; }
+  .card-grid--swipe .project-card__body > p:not(.project-card__meta):not(.project-card__links) {
+    font-size: 0.97rem;
+  }
+}

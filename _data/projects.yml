@@ -12,8 +12,8 @@
   name: UNSW Adventure Society website
   meta: Society website · 2024–25
   summary: >-
-    The public home of UNSW's Adventure Society, where students find upcoming
-    trips and events, sign up as members and see the society's sponsors.
+    The Adventure Society's public site, which committee members keep up to
+    date themselves and where students sign up and pay for membership.
   contribution: >-
     As Vice President, Operations, I maintained and extended the existing
     site. I built slice-based Next.js components on Prismic content models so
@@ -31,7 +31,7 @@
 
 - slug: earnit
   name: EarnIt
-  meta: UNIHACK 2025 · Team of five
+  meta: UNIHACK 2025 prototype · Team of five
   summary: >-
     A Chrome extension that blocks distracting websites until you earn time
     back with exercise, meditation or a bit of learning. A chosen
@@ -69,7 +69,7 @@
 
 - slug: uplift
   name: UpLift
-  meta: CSESoc × DevSoc Hackathon 2024 · Team of four
+  meta: CSESoc × DevSoc Hackathon 2024 prototype · Team of four
   summary: >-
     A social fitness app that turns workouts into character progress. Join a
     clan with friends and compete together.

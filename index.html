@@ -14,10 +14,10 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
   <div class="hero__text">
     <p class="eyebrow">Richard Yang · Sydney</p>
     <h1 class="hero__title" id="hero-title">Building things.<br> <em>Sharing the process.</em></h1>
-    <p class="lead">I'm Richard, a software developer with a Computer Science degree from UNSW. I'm building <a href="#rally">Rally</a>, an app for getting your mates together, and I share the projects, reselling, sport and travel that fill the rest of my week as <a href="{{ profile.links.instagram.url }}" rel="me noopener">@richardzyang</a>.</p>
+    <p class="lead">I'm Richard, a software developer in Sydney building <a href="#rally">Rally</a> and running <a href="{{ '/about/#arca-heading' | relative_url }}">ARCA</a>. As <a href="{{ profile.links.instagram.url }}" rel="me noopener">@richardzyang</a>, I share what I learn from starting things, training and exploring.</p>
     <div class="hero__actions">
-      <a class="button" href="{{ '/work/rally/' | relative_url }}">See what I'm building {% include icon.html name="arrow" %}</a>
-      <a class="button button--ghost" href="{{ '/work/' | relative_url }}">All my work</a>
+      <a class="button" href="#rally">Explore Rally {% include icon.html name="arrow" %}</a>
+      <a class="button button--ghost" href="{{ '/content/' | relative_url }}">Videos &amp; stories</a>
     </div>
     <ul class="social-row" aria-label="Find me elsewhere">
       {%- for pair in profile.links %}{% assign l = pair[1] %}
@@ -51,9 +51,10 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
         <li><span>Stack</span> Next.js, TypeScript, Supabase, Vercel</li>
       </ul>
       <div class="rally-feature__actions">
-        <a class="button button--rally" href="{{ '/work/rally/' | relative_url }}">Read the build story {% include icon.html name="arrow" %}</a>
-        <a class="button button--ghost-rally" href="https://www.downtorally.com/" rel="noopener">Visit Rally {% include icon.html name="external" %}</a>
+        <a class="button button--rally" href="https://www.downtorally.com/" rel="noopener">Try Rally {% include icon.html name="external" %}</a>
+        <a class="button button--ghost-rally" href="{{ '/work/rally/' | relative_url }}">Read the build story {% include icon.html name="arrow" %}</a>
       </div>
+      <p class="rally-feature__more"><a href="https://www.tiktok.com/@richardzyang/video/7700507260119829780" rel="noopener">Watch me introduce Rally on TikTok {% include icon.html name="external" %}</a></p>
     </div>
     <div class="rally-feature__media">
       <figure class="shot shot--wide">
@@ -74,7 +75,7 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
     <h2 id="creator-title">What I share</h2>
     <p class="section-head__lead">{{ creator.intro }}</p>
   </div>
-  {%- if creator.posts.size > 0 %}
+  {%- if creator.posts.size >= 3 %}
     {% include post-grid.html posts=creator.posts limit=3 %}
   {%- else %}
     {% include theme-grid.html themes=creator.themes %}
@@ -94,7 +95,7 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
     </div>
     <a class="text-link" href="{{ '/work/' | relative_url }}">All work and details {% include icon.html name="arrow" %}</a>
   </div>
-  <div class="card-grid">
+  <div class="card-grid card-grid--swipe" tabindex="0" aria-label="Selected projects">
     {%- for p in site.data.projects %}{% if p.featured %}
       {% include project-card.html project=p %}
     {%- endif %}{% endfor %}
@@ -104,7 +105,7 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
     <h3 class="experience-brief__title">Experience in brief</h3>
     <ul class="role-list">
       {%- for r in exp.roles %}
-      <li><span class="role-list__title">{{ r.title }}, <strong>{{ r.org }}</strong></span><span class="role-list__period">{{ r.period }}</span></li>
+      <li><span class="role-list__title">{{ r.title }}{% if r.org %}, <strong>{{ r.org }}</strong>{% endif %}</span><span class="role-list__period">{{ r.period }}</span></li>
       {%- endfor %}
       {%- for e in exp.education %}
       <li><span class="role-list__title">{{ e.title }}, <strong>{{ e.org }}</strong></span><span class="role-list__period">{{ e.note }}</span></li>
