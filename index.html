@@ -1,8 +1,8 @@
 ---
 title: Richard Yang
 description: >-
-  I'm Richard Yang, a software developer in Sydney. I'm building Rally, working
-  on my own projects and sharing the process as @richardzyang.
+  I'm Richard Yang, a software developer in Sydney building Rally and running
+  ARCA. I share what I'm learning from side projects, training and travel.
 body_class: page-home
 preload_image: /assets/images/photos/korea-sunset-700.jpg
 ---
@@ -14,10 +14,10 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
   <div class="hero__text">
     <p class="eyebrow">Richard Yang · Sydney</p>
     <h1 class="hero__title" id="hero-title">Building things.<br> <em>Sharing the process.</em></h1>
-    <p class="lead">I'm Richard, a software developer in Sydney building <a href="#rally">Rally</a> and running <a href="{{ '/about/#arca-heading' | relative_url }}">ARCA</a>. As <a href="{{ profile.links.instagram.url }}" rel="me noopener">@richardzyang</a>, I share what I learn from starting things, training and exploring.</p>
+    <p class="lead">I'm Richard, a software developer in Sydney building <a href="#rally">Rally</a> and running <a href="#arca">ARCA</a>. As <a href="{{ profile.links.instagram.url }}" rel="me noopener">@richardzyang</a>, I share what I'm learning from side projects, training and travel.</p>
     <div class="hero__actions">
       <a class="button" href="#rally">Explore Rally {% include icon.html name="arrow" %}</a>
-      <a class="button button--ghost" href="{{ '/content/' | relative_url }}">Videos &amp; stories</a>
+      <a class="button button--ghost" href="#posts">Watch my videos</a>
     </div>
     <ul class="social-row" aria-label="Find me elsewhere">
       {%- for pair in profile.links %}{% assign l = pair[1] %}
@@ -69,21 +69,39 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
   </div>
 </section>
 
-<section class="section wrap" aria-labelledby="creator-title">
+<section class="section wrap" id="posts" aria-labelledby="creator-title">
   <div class="section-head">
     <p class="eyebrow">@{{ profile.handle }}</p>
-    <h2 id="creator-title">What I share</h2>
+    <h2 id="creator-title">Recent posts</h2>
     <p class="section-head__lead">{{ creator.intro }}</p>
   </div>
   {%- if creator.posts.size >= 3 %}
-    {% include post-grid.html posts=creator.posts limit=3 %}
+    {% include post-grid.html posts=creator.posts limit=3 swipe=true %}
   {%- else %}
     {% include theme-grid.html themes=creator.themes %}
   {%- endif %}
   <div class="profile-cta">
     <a class="profile-chip" href="{{ profile.links.instagram.url }}" rel="me noopener">{% include icon.html name="instagram" %}<span><strong>Instagram</strong> {{ profile.links.instagram.handle }}</span></a>
     <a class="profile-chip" href="{{ profile.links.tiktok.url }}" rel="me noopener">{% include icon.html name="tiktok" %}<span><strong>TikTok</strong> {{ profile.links.tiktok.handle }}</span></a>
-    <a class="text-link" href="{{ '/content/' | relative_url }}">More on what I share {% include icon.html name="arrow" %}</a>
+    <a class="text-link" href="{{ '/content/' | relative_url }}">All videos &amp; stories {% include icon.html name="arrow" %}</a>
+  </div>
+</section>
+
+<section class="section section--rule wrap arca-story" id="arca" aria-labelledby="arca-title">
+  <figure class="arca-story__media">
+    <img src="{{ '/assets/images/photos/arca-grid.jpg' | relative_url }}" width="760" height="1004" loading="lazy" decoding="async"
+         alt="A grid of ARCA's Instagram posts: Nike Dunks, Air Jordans and other sneakers, each shot with ARCA's tag.">
+    <figcaption>From ARCA's Instagram</figcaption>
+  </figure>
+  <div class="arca-story__text">
+    <p class="eyebrow">Side business</p>
+    <h2 id="arca-title">ARCA</h2>
+    <p>ARCA started with a few mates reselling sneakers and has passed 500 sales. I run it with a small team, which means sourcing pairs, shooting and listing them, packing orders and answering customers.</p>
+    <p>We're rebuilding the brand at the moment, and Instagram is where that work shows up first.</p>
+    <p class="arca-story__links">
+      <a class="button button--ghost" href="https://www.instagram.com/arcasyd/" rel="noopener">{% include icon.html name="instagram" %} @arcasyd</a>
+      <a class="text-link" href="{{ '/about/#arca-heading' | relative_url }}">The longer story {% include icon.html name="arrow" %}</a>
+    </p>
   </div>
 </section>
 
@@ -104,7 +122,7 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
   <div class="experience-brief">
     <h3 class="experience-brief__title">Experience in brief</h3>
     <ul class="role-list">
-      {%- for r in exp.roles %}
+      {%- for r in exp.roles %}{% if r.org == 'ARCA' %}{% continue %}{% endif %}
       <li><span class="role-list__title">{{ r.title }}{% if r.org %}, <strong>{{ r.org }}</strong>{% endif %}</span><span class="role-list__period">{{ r.period }}</span></li>
       {%- endfor %}
       {%- for e in exp.education %}
@@ -124,7 +142,7 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
   <div>
     <p class="eyebrow">About</p>
     <h2 id="about-title">A bit more about me</h2>
-    <p>I started reselling sneakers as a hobby and turned it into ARCA, a small brand with more than 500 sales. At UNSW, a lot of my time outside lectures went into running student societies and volunteering. Professionally I've worked as a junior developer on a TypeScript game engine. On my own time, I'm building Rally.</p>
+    <p>I studied Computer Science at UNSW, where a lot of my time outside lectures went into running student societies and volunteering. Most weeks now involve a game of football, a few training sessions and whatever side project I'm deep in.</p>
     <a class="text-link" href="{{ '/about/' | relative_url }}">More about me {% include icon.html name="arrow" %}</a>
   </div>
 </section>

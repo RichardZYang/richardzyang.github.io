@@ -42,9 +42,9 @@
     the reps, not ticking a box. I also built suggestions for which sites to
     block, drawn from the user's browsing history.
   stack: [JavaScript, TensorFlow.js, MoveNet, Chrome extension]
-  image: /assets/images/work/earnit.jpg
-  image_alt: The EarnIt extension popup, listing blocked sites, minutes available and suggested sites to block.
-  image_fit: contain
+  image: /assets/images/work/earnit-pose.jpg
+  image_alt: EarnIt's activity page tracking a push-up through the webcam, with pose-estimation points on the body, a minutes-earned counter and the extension popup alongside.
+  image_fit: cover
   links:
     - label: View on Devpost
       url: https://devpost.com/software/earnit-wvalzk
@@ -78,8 +78,8 @@
     and integrating them with PocketBase, which holds the app's data.
     Teammates built the Next.js front end and also contributed to the API.
   stack: [Python, Flask, PocketBase]
-  image: /assets/images/work/uplift.jpg
-  image_alt: UpLift's home screen with Create Clan, Join Clan and Open Chat buttons.
+  image: /assets/images/work/uplift-workouts.jpg
+  image_alt: UpLift's workouts screen listing push-ups, squats, plank and sit-ups, with the current level and a progress bar.
   image_fit: contain
   links:
     - label: View on Devpost

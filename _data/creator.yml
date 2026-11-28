@@ -1,48 +1,87 @@
 # What I share as @richardzyang.
 #
-# THEMES are always shown. Each can have an image (a real photo of mine) or
-# none, in which case it renders as a text tile.
+# POSTS are real, published posts. The first three appear on the homepage
+# (once there are at least three); all of them appear on /content/.
+# For each post:
+#   - `image` is the post's own poster frame, saved to assets/images/posts/
+#     (about 640px wide, location data stripped). If you can't get the frame,
+#     use a genuine photo or screenshot and set `poster_note` to say so.
+#   - `title` is an editorial title. `context` says what the post is about,
+#     based only on what the post shows or its caption says.
+#   - `platform` is instagram or tiktok. `date` is optional.
 #
-# POSTS: leave the list empty until you pick some. When it has entries, a
-# "Recent posts" grid appears on /content/ (and the first three on the
-# homepage). For each post:
-#   1. Save a still from the post (a cover frame or screenshot), ideally
-#      1080px wide, as assets/images/posts/<slug>.jpg. Strip location data.
-#   2. Add an entry below. `platform` is instagram or tiktok.
-#
-# posts:
-#   - title: Building Rally, week one
-#     platform: tiktok
-#     url: https://www.tiktok.com/@richardzyang/video/...
-#     image: /assets/images/posts/rally-week-one.jpg
-#     image_alt: Me at my desk with Rally open on a laptop.
-#     theme: Building
+# THEMES are the short topic list on /content/, and the homepage fallback
+# when there are fewer than three posts.
 
 intro: >-
-  On Instagram and TikTok I share what I'm working on and what fills the rest
-  of the week: building software, reselling, sport, travel and everyday life
-  around Sydney.
+  On Instagram and TikTok I share what I'm learning from side projects,
+  reselling, training and travel, plus the everyday bits around Sydney.
+
+posts:
+  - title: Introducing Rally
+    platform: tiktok
+    url: https://www.tiktok.com/@richardzyang/video/7700507260119829780
+    theme: Building
+    context: The app I'm building to get a group chat from "are we down?" to a locked-in game.
+    image: /assets/images/rally/landing-mobile.jpg
+    image_alt: Rally's illustration of a team of mates, from its homepage.
+    image_position: center bottom
+    poster_note: Picture is Rally's homepage, not a frame from the video.
+
+  - title: Week 5 check-in
+    platform: instagram
+    url: https://www.instagram.com/richardzyang/reel/DfQ2_S3BHYV/
+    theme: Training
+    date: 2 Nov 2026
+    context: A progress update five weeks into getting fitter, filmed from the car.
+    image: /assets/images/posts/week-5.jpg
+    image_alt: Me in a training singlet talking to camera from the driver's seat.
+
+  - title: "The #1 must-do in Vietnam"
+    platform: instagram
+    url: https://www.instagram.com/richardzyang/reel/DfhG2Och_3M/
+    theme: Travel
+    date: 9 Nov 2026
+    context: Haggling my way through a market packed with outdoor jackets. “Please boss best price.”
+    image: /assets/images/posts/market-reel.jpg
+    image_alt: Me grinning in a crowded market stall hung with puffer jackets, with the text "#1 must do in Vietnam".
+
+  - title: Guaranteed returns
+    platform: instagram
+    url: https://www.instagram.com/richardzyang/reel/DegYCZNB5jI/
+    theme: ARCA
+    date: 15 Oct 2026
+    context: A talk-to-camera reel about reselling, posted together with @arcasyd.
+    image: /assets/images/posts/guaranteed-returns.jpg
+    image_alt: Me in a cap talking to camera at home, holding a small tin in each hand.
+
+  - title: China photo dump
+    platform: instagram
+    url: https://www.instagram.com/richardzyang/p/DfElP2WAQHp/
+    theme: Travel
+    date: 29 Oct 2026
+    context: A carousel from a trip through China, opening on a mountain street strung with prayer flags.
+    image: /assets/images/posts/china-dump.jpg
+    image_alt: Me standing with arms crossed on a stone street under strings of colourful prayer flags, mountains behind.
 
 themes:
   - name: Building
-    text: Rally and other projects, from first sketch to shipping. What worked, what didn't, what's next.
+    text: Rally and other projects, from first sketch to shipping.
     image: /assets/images/rally/landing-mobile.jpg
     image_alt: Rally's homepage on a phone.
     image_position: center bottom
   - name: Reselling
-    text: Sourcing, shooting and selling sneakers and collectibles, and what running ARCA has taught me.
+    text: Sourcing, shooting and selling sneakers with ARCA.
     image: /assets/images/photos/arca-grid.jpg
     image_alt: A grid of ARCA's sneaker posts, including Nike Dunks and Air Jordans.
     image_position: center
   - name: Travel
-    text: Places I've been lucky enough to see, like this sunset over Busan from Hwangnyeongsan.
+    text: Places I've been lucky enough to see.
     image: /assets/images/photos/korea-sunset-700.jpg
     image_alt: Me from behind, looking out over a city at sunset from a mountain lookout.
     image_position: center 70%
   - name: Fitness
-    text: Weekly games with the boys, training, and staying active around Sydney.
+    text: Weekly games with the boys, training and staying active.
     image: /assets/images/photos/football-team.jpg
     image_alt: Me with about fifteen mates after a night game of football, sitting on a bench with the ball.
     image_position: center 40%
-
-posts: []

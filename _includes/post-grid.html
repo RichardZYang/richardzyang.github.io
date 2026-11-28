@@ -1,16 +1,22 @@
 {%- comment -%}
-Curated posts from _data/creator.yml. Static thumbnails that link out:
+Curated posts from _data/creator.yml. Static poster cards that link out:
 no embeds, no autoplay, nothing loaded from Instagram or TikTok.
 {%- endcomment -%}
 {%- assign limit = include.limit | default: 99 -%}
-<ul class="post-grid">
+<ul class="post-grid{% if include.swipe %} post-grid--swipe{% endif %}"{% if include.swipe %} tabindex="0" aria-label="Selected posts"{% endif %}>
   {%- for post in include.posts limit: limit %}
+  {%- assign platform = 'Instagram' -%}{%- if post.platform == 'tiktok' -%}{%- assign platform = 'TikTok' -%}{%- endif %}
   <li class="post-card">
     <a href="{{ post.url }}" rel="noopener">
-      <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}" loading="lazy" decoding="async">
+      <span class="post-card__media">
+        <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}" loading="lazy" decoding="async"{% if post.image_position %} style="object-position: {{ post.image_position }}"{% endif %}>
+        <span class="post-card__badge">{% include icon.html name=post.platform %}{{ platform }}</span>
+      </span>
       <span class="post-card__body">
-        <span class="post-card__meta">{% include icon.html name=post.platform %}{% if post.platform == 'tiktok' %}TikTok{% else %}Instagram{% endif %}{% if post.theme %} · {{ post.theme }}{% endif %}</span>
-        <span class="post-card__title">{{ post.title }}</span>
+        <span class="post-card__meta">{{ post.theme }}{% if post.date %} · {{ post.date }}{% endif %}</span>
+        <span class="post-card__title">{{ post.title }}<span class="visually-hidden"> (opens on {{ platform }})</span></span>
+        <span class="post-card__context">{{ post.context }}</span>
+        {%- if post.poster_note %}<span class="post-card__note">{{ post.poster_note }}</span>{% endif %}
       </span>
     </a>
   </li>

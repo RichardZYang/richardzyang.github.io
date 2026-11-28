@@ -1,8 +1,8 @@
 ---
-title: Content
+title: Videos & stories
 description: >-
-  What Richard Yang shares as @richardzyang on Instagram and TikTok: building
-  projects, reselling, sport, travel and everyday life.
+  Selected posts from @richardzyang on Instagram and TikTok: building Rally,
+  reselling with ARCA, training and travel.
 permalink: /content/
 ---
 {%- assign profile = site.data.profile -%}
@@ -10,8 +10,8 @@ permalink: /content/
 <div class="wrap">
   <header class="page-intro">
     <p class="eyebrow">@{{ profile.handle }}</p>
-    <h1>Sharing the process, as it happens.</h1>
-    <p class="lead">{{ creator.intro }} It's the same person as the rest of this site, just with more sneakers and sunsets.</p>
+    <h1>Videos &amp; stories</h1>
+    <p class="lead">{{ creator.intro }}</p>
     <div class="profile-cta">
       <a class="profile-chip" href="{{ profile.links.instagram.url }}" rel="me noopener">{% include icon.html name="instagram" %}<span><strong>Instagram</strong> {{ profile.links.instagram.handle }}</span></a>
       <a class="profile-chip" href="{{ profile.links.tiktok.url }}" rel="me noopener">{% include icon.html name="tiktok" %}<span><strong>TikTok</strong> {{ profile.links.tiktok.handle }}</span></a>
@@ -22,29 +22,31 @@ permalink: /content/
   </header>
 
   {%- if creator.posts.size > 0 %}
-  <section class="section" aria-labelledby="posts-heading">
-    <div class="section-head"><h2 id="posts-heading">A few posts</h2></div>
+  <section aria-labelledby="posts-heading">
+    <h2 class="visually-hidden" id="posts-heading">Selected posts</h2>
     {% include post-grid.html posts=creator.posts %}
   </section>
   {%- endif %}
 
-  <section class="section{% if creator.posts.size > 0 %} section--rule{% endif %}" aria-labelledby="themes-heading" style="padding-top: 1rem;">
-    <div class="section-head"><h2 id="themes-heading">What you'll find</h2></div>
-    {% include theme-grid.html themes=creator.themes %}
+  <section class="section" aria-labelledby="themes-heading">
+    <div class="section-head"><h2 id="themes-heading">What I post about</h2></div>
+    <ul class="topic-list">
+      {%- for t in creator.themes %}
+      <li><h3>{{ t.name }}</h3><p>{{ t.text }}</p></li>
+      {%- endfor %}
+    </ul>
   </section>
 
-  <section class="section section--rule" aria-labelledby="why-heading">
+  <section class="section section--rule" aria-labelledby="collab-heading">
     <div class="split split--media-first">
       <figure style="margin: 0;">
         <img src="{{ '/assets/images/photos/sneaker-shoot.jpg' | relative_url }}" width="1100" height="733" loading="lazy" decoding="async"
              alt="Three cropped photos of a sage-green New Balance sneaker, laid out like windows on a dark background.">
       </figure>
       <div class="prose">
-        <h2 id="why-heading">Why share it</h2>
-        <p>Reselling taught me that people care about how something was found, photographed and packed, not just the end result. Software is the same. Posting the process keeps me honest about what I'm actually getting done, and it's how a lot of good conversations start.</p>
-        <p>If something I've posted is useful, or you're working on something similar, <a href="#contact">say hello</a>.</p>
-        <h3 id="collab-heading">Working together</h3>
-        <p>I'm open to collaborations that fit what I already make: sport and fitness, sneakers and reselling, and building products. If you think your brand or project suits that audience, <a href="mailto:{{ profile.email }}">email me</a> with what you have in mind.</p>
+        <h2 id="collab-heading">Making something together</h2>
+        <p>The posts above are the kind of thing I make: building in public, sneakers and reselling, training, and travel. If you have an idea that suits those, whether it's a brand, a product or a shoot, I'd be keen to hear it.</p>
+        <p><a class="text-link" href="mailto:{{ profile.email }}?subject=Collaboration">{% include icon.html name="mail" %} Email me about a collaboration</a></p>
       </div>
     </div>
   </section>
