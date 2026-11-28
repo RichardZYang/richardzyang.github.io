@@ -28,7 +28,7 @@ themes:
     text: Rally and other projects, from first sketch to shipping. What worked, what didn't, what's next.
     image: /assets/images/rally/landing-mobile.jpg
     image_alt: Rally's homepage on a phone.
-    image_position: center 92%
+    image_position: center bottom
   - name: Reselling
     text: Sourcing, shooting and selling sneakers and collectibles, and what running ARCA has taught me.
     image: /assets/images/photos/arca-grid.jpg
@@ -39,7 +39,10 @@ themes:
     image: /assets/images/photos/korea-sunset-700.jpg
     image_alt: Me from behind, looking out over a city at sunset from a mountain lookout.
     image_position: center 70%
-  - name: Sport & everyday life
-    text: Weekly games, getting outdoors, and the ordinary days in between.
+  - name: Fitness
+    text: Weekly games with the boys, training, and staying active around Sydney.
+    image: /assets/images/photos/football-team.jpg
+    image_alt: Me with about fifteen mates after a night game of football, sitting on a bench with the ball.
+    image_position: center 40%
 
 posts: []

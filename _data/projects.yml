@@ -46,7 +46,7 @@
   image_alt: The EarnIt extension popup, listing blocked sites, minutes available and suggested sites to block.
   image_fit: contain
   links:
-    - label: Devpost
+    - label: View on Devpost
       url: https://devpost.com/software/earnit-wvalzk
   featured: true
 
@@ -65,24 +65,23 @@
     designs reopen where you left them.
   stack: [React, React Flow, Django REST, Auth0, PyTorch]
   links: []
-  featured: true
+  featured: false
 
 - slug: uplift
   name: UpLift
-  meta: CSESoc × DevSoc Flagship Hackathon 2024 · Team of four
+  meta: CSESoc × DevSoc Hackathon 2024 · Team of four
   summary: >-
-    A social fitness prototype where finishing a workout levels up your
-    in-game character. Join a clan with friends and climb the ranks against
-    other clans.
+    A social fitness app that turns workouts into character progress. Join a
+    clan with friends and compete together.
   contribution: >-
-    My focus was the backend. I wrote API endpoints in Python and integrated
-    them with the PocketBase database that holds the app's data. Teammates
-    built the Next.js front end and also worked on the API.
-  stack: [Next.js, Python, Flask, PocketBase]
+    I focused on the backend, implementing API endpoints in Python and Flask
+    and integrating them with PocketBase, which holds the app's data.
+    Teammates built the Next.js front end and also contributed to the API.
+  stack: [Python, Flask, PocketBase]
   image: /assets/images/work/uplift.jpg
   image_alt: UpLift's home screen with Create Clan, Join Clan and Open Chat buttons.
   image_fit: contain
   links:
-    - label: Devpost
+    - label: View on Devpost
       url: https://devpost.com/software/uplift-bi4quj
-  featured: false
+  featured: true

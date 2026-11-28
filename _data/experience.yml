@@ -5,14 +5,14 @@
 
 roles:
   - title: Graduate Software Engineer (incoming)
-    org: one of Australia's largest companies
+    org: Fortune Global 500 company
     period: Starting 2027
     summary: >-
       Joining a graduate software engineering program in 2027.
 
-  - title: Junior Software Developer
+  - title: Junior Software Developer (part-time)
     org: Boomerang Studios
-    period: From April 2025
+    period: May 2025 – Jul 2026
     summary: >-
       Front-end feature work in TypeScript inside the studio's custom 2D game
       engine, shipped in production releases.
