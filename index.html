@@ -17,7 +17,7 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
     <p class="lead">I'm Richard, a software developer in Sydney building <a href="#rally">Rally</a> and running <a href="#arca">ARCA</a>. As <a href="{{ profile.links.instagram.url }}" rel="me noopener">@richardzyang</a>, I share what I'm learning from side projects, training and travel.</p>
     <div class="hero__actions">
       <a class="button" href="#rally">Explore Rally {% include icon.html name="arrow" %}</a>
-      <a class="button button--ghost" href="#posts">Watch my videos</a>
+      <a class="button button--ghost" href="{{ '/content/' | relative_url }}">Videos &amp; stories</a>
     </div>
     <ul class="social-row" aria-label="Find me elsewhere">
       {%- for pair in profile.links %}{% assign l = pair[1] %}
@@ -69,21 +69,17 @@ preload_image: /assets/images/photos/korea-sunset-700.jpg
   </div>
 </section>
 
-<section class="section wrap" id="posts" aria-labelledby="creator-title">
+<section class="section wrap" aria-labelledby="creator-title">
   <div class="section-head">
     <p class="eyebrow">@{{ profile.handle }}</p>
-    <h2 id="creator-title">Recent posts</h2>
+    <h2 id="creator-title">What I share</h2>
     <p class="section-head__lead">{{ creator.intro }}</p>
   </div>
-  {%- if creator.posts.size >= 3 %}
-    {% include post-grid.html posts=creator.posts limit=3 swipe=true %}
-  {%- else %}
-    {% include theme-grid.html themes=creator.themes %}
-  {%- endif %}
+  {% include theme-grid.html themes=creator.themes %}
   <div class="profile-cta">
     <a class="profile-chip" href="{{ profile.links.instagram.url }}" rel="me noopener">{% include icon.html name="instagram" %}<span><strong>Instagram</strong> {{ profile.links.instagram.handle }}</span></a>
     <a class="profile-chip" href="{{ profile.links.tiktok.url }}" rel="me noopener">{% include icon.html name="tiktok" %}<span><strong>TikTok</strong> {{ profile.links.tiktok.handle }}</span></a>
-    <a class="text-link" href="{{ '/content/' | relative_url }}">All videos &amp; stories {% include icon.html name="arrow" %}</a>
+    <a class="text-link" href="{{ '/content/' | relative_url }}">More on what I share {% include icon.html name="arrow" %}</a>
   </div>
 </section>
 

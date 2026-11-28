@@ -1,7 +1,6 @@
 # What I share as @richardzyang.
 #
-# POSTS are real, published posts. The first three appear on the homepage
-# (once there are at least three); all of them appear on /content/.
+# POSTS are real, published posts, shown on /content/.
 # For each post:
 #   - `image` is the post's own poster frame, saved to assets/images/posts/
 #     (no wider than the source, location data stripped). Only use a cover
@@ -11,12 +10,13 @@
 #   - `platform` is instagram or tiktok; `kind` is video or photo (sets the
 #     badge). `date` is optional. Pair each image with its own post only.
 #
-# THEMES are the short topic list on /content/, and the homepage fallback
-# when there are fewer than three posts.
+# THEMES are the photo tiles in the homepage's "What I share" section, and
+# the short topic list on /content/.
 
 intro: >-
-  On Instagram and TikTok I share what I'm learning from side projects,
-  reselling, training and travel, plus the everyday bits around Sydney.
+  On Instagram and TikTok I share what I'm working on and what fills the rest
+  of the week: building software, reselling, sport, travel and everyday life
+  around Sydney.
 
 posts:
   - title: Introducing Rally
@@ -29,7 +29,7 @@ posts:
     image_width: 405
     image_height: 720
     image_alt: Me talking to camera at my desk, with a Rally summary card on screen showing a midweek soccer game, 12 players, $15 each and the venue.
-    image_position: center 60%
+    image_position: center bottom
 
   - title: Why ARCA?
     platform: tiktok
@@ -93,22 +93,22 @@ posts:
 
 themes:
   - name: Building
-    text: Rally and other projects, from first sketch to shipping.
+    text: Rally and other projects, from first sketch to shipping. What worked, what didn't, what's next.
     image: /assets/images/rally/landing-mobile.jpg
     image_alt: Rally's homepage on a phone.
     image_position: center bottom
   - name: Reselling
-    text: Sourcing, shooting and selling sneakers with ARCA.
+    text: Sourcing, shooting and selling sneakers and collectibles, and what running ARCA has taught me.
     image: /assets/images/photos/arca-grid.jpg
     image_alt: A grid of ARCA's sneaker posts, including Nike Dunks and Air Jordans.
     image_position: center
   - name: Travel
-    text: Places I've been lucky enough to see.
+    text: Places I've been lucky enough to see, like this sunset over Busan from Hwangnyeongsan.
     image: /assets/images/photos/korea-sunset-700.jpg
     image_alt: Me from behind, looking out over a city at sunset from a mountain lookout.
     image_position: center 70%
   - name: Fitness
-    text: Weekly games with the boys, training and staying active.
+    text: Weekly games with the boys, training, and staying active around Sydney.
     image: /assets/images/photos/football-team.jpg
     image_alt: Me with about fifteen mates after a night game of football, sitting on a bench with the ball.
     image_position: center 40%

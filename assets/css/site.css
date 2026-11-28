@@ -389,45 +389,48 @@ main:focus { outline: none; }
 .post-grid {
   list-style: none; margin: 0; padding: 0;
   display: grid; gap: 1rem;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
 }
-.post-card a {
-  display: flex; flex-direction: column; height: 100%;
-  text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--line);
+.post-tile {
+  position: relative;
+  min-height: 24rem;
   border-radius: var(--radius);
   overflow: hidden;
+  background: var(--ink);
+  color: #fff;
 }
-.post-card__media { position: relative; display: block; }
-.post-card img { aspect-ratio: 3 / 4; width: 100%; height: auto; object-fit: cover; background: var(--paper-deep); }
-.post-card__play {
-  position: absolute; right: 0.75rem; bottom: 0.75rem;
-  width: 2.5rem; height: 2.5rem; border-radius: 50%;
-  background: rgb(16 15 13 / 72%);
+.post-tile img {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
 }
-.post-card__play::after {
-  content: ""; position: absolute; left: 52%; top: 50%; transform: translate(-50%, -50%);
-  border-style: solid; border-width: 0.45rem 0 0.45rem 0.75rem;
-  border-color: transparent transparent transparent #fff;
+.post-tile::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to top, rgb(16 15 13 / 92%) 0%, rgb(16 15 13 / 70%) 34%, rgb(16 15 13 / 0%) 62%);
 }
-.post-card__badge {
-  position: absolute; left: 0.75rem; top: 0.75rem;
+.post-tile__badge {
+  position: absolute; left: 0.85rem; top: 0.85rem; z-index: 2;
   display: inline-flex; align-items: center; gap: 0.35rem;
-  padding: 0.3rem 0.65rem 0.3rem 0.5rem;
+  padding: 0.25rem 0.6rem 0.25rem 0.45rem;
   border-radius: 999px;
-  background: rgb(16 15 13 / 78%); color: #fff;
-  font-size: 0.78rem; font-weight: 600;
+  background: rgb(16 15 13 / 70%);
+  font-size: 0.75rem; font-weight: 600;
 }
-.post-card__body { display: grid; align-content: start; gap: 0.3rem; padding: 0.95rem 1.05rem 1.15rem; flex: 1; }
-.post-card__meta {
-  font-size: 0.75rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase;
-  color: var(--accent);
+.post-tile__badge .icon { width: 0.95em; height: 0.95em; }
+.post-tile__body {
+  position: absolute; inset: 0; z-index: 1;
+  display: flex; flex-direction: column; justify-content: flex-end; gap: 0.25rem;
+  padding: 1.25rem 1.25rem 1.3rem;
+  color: #fff; text-decoration: none;
 }
-.post-card__title { font-family: var(--font-display); font-weight: 560; font-size: 1.2rem; line-height: 1.2; color: var(--ink); }
-.post-card__context { color: var(--ink-soft); font-size: 0.95rem; }
-.post-card a:hover .post-card__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
-.post-card a:hover { border-color: var(--ink); }
+.post-tile__meta { font-size: 0.72rem; font-weight: 650; letter-spacing: 0.1em; text-transform: uppercase; color: #cfe3d8; }
+.post-tile__title { font-family: var(--font-display); font-weight: 560; font-size: 1.3rem; line-height: 1.15; }
+.post-tile__context { font-size: 0.93rem; color: #ecebe6; }
+.post-tile__body:hover .post-tile__title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.15em; }
+.post-tile__body:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: var(--radius); }
+@media (min-width: 900px) {
+  .post-grid { grid-template-columns: repeat(3, 1fr); }
+}
 
 .profile-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1rem; margin-top: 1.75rem; }
 .profile-chip {
@@ -820,7 +823,6 @@ main:focus { outline: none; }
 /* Phones: long card sets become swipeable rows so the page stays short. */
 @media (max-width: 599px) {
   .theme-grid,
-  .post-grid--swipe,
   .journey,
   .card-grid--swipe {
     position: relative; /* clips visually-hidden labels inside the row */
@@ -835,7 +837,6 @@ main:focus { outline: none; }
     scrollbar-width: thin;
   }
   .theme-grid > li,
-  .post-grid--swipe > li,
   .journey > li,
   .card-grid--swipe > * {
     flex: 0 0 82%;
