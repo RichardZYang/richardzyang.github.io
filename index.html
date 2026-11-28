@@ -1,0 +1,131 @@
+---
+title: Richard Yang
+description: >-
+  I'm Richard Yang, a software developer in Sydney. I'm building Rally, working
+  on my own projects and sharing the process as @richardzyang.
+body_class: page-home
+preload_image: /assets/images/photos/korea-sunset-700.jpg
+---
+{%- assign profile = site.data.profile -%}
+{%- assign creator = site.data.creator -%}
+{%- assign exp = site.data.experience -%}
+
+<section class="hero wrap" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <p class="eyebrow">Richard Yang · Sydney</p>
+    <h1 class="hero__title" id="hero-title">Building things.<br> <em>Sharing the process.</em></h1>
+    <p class="lead">I'm Richard, a software developer with a Computer Science degree from UNSW. I'm building <a href="#rally">Rally</a>, an app for getting your mates together, and I share the projects, reselling, sport and travel that fill the rest of my week as <a href="{{ profile.links.instagram.url }}" rel="me noopener">@richardzyang</a>.</p>
+    <div class="hero__actions">
+      <a class="button" href="{{ '/work/rally/' | relative_url }}">See what I'm building {% include icon.html name="arrow" %}</a>
+      <a class="button button--ghost" href="{{ '/work/' | relative_url }}">All my work</a>
+    </div>
+    <ul class="social-row" aria-label="Find me elsewhere">
+      {%- for pair in profile.links %}{% assign l = pair[1] %}
+      <li><a href="{{ l.url }}" rel="me noopener">{% include icon.html name=l.kind %}<span>{{ l.label }}</span></a></li>
+      {%- endfor %}
+      <li><a href="{{ '/cv/' | relative_url }}">{% include icon.html name="download" %}<span>CV</span></a></li>
+    </ul>
+  </div>
+  <figure class="hero__photo">
+    <img src="{{ '/assets/images/photos/korea-sunset-700.jpg' | relative_url }}"
+         srcset="{{ '/assets/images/photos/korea-sunset-700.jpg' | relative_url }} 700w, {{ '/assets/images/photos/korea-sunset-1200.jpg' | relative_url }} 1200w"
+         sizes="(min-width: 960px) 420px, 88vw"
+         width="700" height="933"
+         alt="Me from behind at a mountain lookout, watching the sun set over a city.">
+    <figcaption>Hwangnyeongsan, Busan</figcaption>
+  </figure>
+</section>
+
+<section class="rally-feature" id="rally" aria-labelledby="rally-title">
+  <div class="wrap rally-feature__inner">
+    <div class="rally-feature__text">
+      <p class="eyebrow eyebrow--rally">What I'm building</p>
+      <h2 class="rally-feature__title" id="rally-title">
+        <img class="rally-logo" src="{{ '/assets/images/rally/rally-logo.png' | relative_url }}" alt="Rally" width="240" height="41">
+        <span>One link to get the game on.</span>
+      </h2>
+      <p>Organising a casual game usually means a long group-chat thread. Rally puts the game details and an availability poll behind one link. Everyone taps when they're free without needing an account, and the organiser locks in the time.</p>
+      <p>I design, build and run it myself. It's live at <a href="https://www.downtorally.com/" rel="noopener">downtorally.com</a>, and I'm still building on it.</p>
+      <ul class="fact-list">
+        <li><span>Shipped</span> Availability polls, lock-in, accounts, organiser ownership, visibility controls and discovery through mates</li>
+        <li><span>Newest</span> Chat and photos on every Rally, and lock-in emails</li>
+        <li><span>Stack</span> Next.js, TypeScript, Supabase, Vercel</li>
+      </ul>
+      <div class="rally-feature__actions">
+        <a class="button button--rally" href="{{ '/work/rally/' | relative_url }}">Read the build story {% include icon.html name="arrow" %}</a>
+        <a class="button button--ghost-rally" href="https://www.downtorally.com/" rel="noopener">Visit Rally {% include icon.html name="external" %}</a>
+      </div>
+    </div>
+    <div class="rally-feature__media">
+      <figure class="shot shot--wide">
+        <img src="{{ '/assets/images/rally/landing-desktop.jpg' | relative_url }}" width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Rally's homepage: 'Less back and forth. More good times.' beside an illustration of a sports team.">
+      </figure>
+      <figure class="shot shot--card">
+        <img src="{{ '/assets/images/rally/step-3-lock-in.jpg' | relative_url }}" width="740" height="880" loading="lazy" decoding="async"
+             alt="Rally's availability heatmap with the best time highlighted and a 'It's locked in' card below it.">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="creator-title">
+  <div class="section-head">
+    <p class="eyebrow">@{{ profile.handle }}</p>
+    <h2 id="creator-title">What I share</h2>
+    <p class="section-head__lead">{{ creator.intro }}</p>
+  </div>
+  {%- if creator.posts.size > 0 %}
+    {% include post-grid.html posts=creator.posts limit=3 %}
+  {%- else %}
+    {% include theme-grid.html themes=creator.themes %}
+  {%- endif %}
+  <div class="profile-cta">
+    <a class="profile-chip" href="{{ profile.links.instagram.url }}" rel="me noopener">{% include icon.html name="instagram" %}<span><strong>Instagram</strong> {{ profile.links.instagram.handle }}</span></a>
+    <a class="profile-chip" href="{{ profile.links.tiktok.url }}" rel="me noopener">{% include icon.html name="tiktok" %}<span><strong>TikTok</strong> {{ profile.links.tiktok.handle }}</span></a>
+    <a class="text-link" href="{{ '/content/' | relative_url }}">More on what I share {% include icon.html name="arrow" %}</a>
+  </div>
+</section>
+
+<section class="section section--rule wrap" aria-labelledby="work-title">
+  <div class="section-head section-head--split">
+    <div>
+      <p class="eyebrow">Software</p>
+      <h2 id="work-title">Selected work</h2>
+    </div>
+    <a class="text-link" href="{{ '/work/' | relative_url }}">All work and details {% include icon.html name="arrow" %}</a>
+  </div>
+  <div class="card-grid">
+    {%- for p in site.data.projects %}{% if p.featured %}
+      {% include project-card.html project=p %}
+    {%- endif %}{% endfor %}
+  </div>
+
+  <div class="experience-brief">
+    <h3 class="experience-brief__title">Experience in brief</h3>
+    <ul class="role-list">
+      {%- for r in exp.roles %}
+      <li><span class="role-list__title">{{ r.title }}, <strong>{{ r.org }}</strong></span><span class="role-list__period">{{ r.period }}</span></li>
+      {%- endfor %}
+      {%- for e in exp.education %}
+      <li><span class="role-list__title">{{ e.title }}, <strong>{{ e.org }}</strong></span><span class="role-list__period">{{ e.note }}</span></li>
+      {%- endfor %}
+    </ul>
+    <p class="experience-brief__links">
+      <a class="text-link" href="{{ '/about/#experience' | relative_url }}">Full experience {% include icon.html name="arrow" %}</a>
+      <a class="text-link" href="{{ profile.cv | relative_url }}" download>Download CV (PDF) {% include icon.html name="download" %}</a>
+      <a class="text-link" href="{{ profile.links.github.url }}" rel="me noopener">GitHub {% include icon.html name="external" %}</a>
+      <a class="text-link" href="{{ profile.links.linkedin.url }}" rel="me noopener">LinkedIn {% include icon.html name="external" %}</a>
+    </p>
+  </div>
+</section>
+
+<section class="section section--rule wrap about-teaser" aria-labelledby="about-title">
+  <img class="about-teaser__photo" src="{{ '/assets/images/photos/headshot.png' | relative_url }}" width="480" height="480" loading="lazy" decoding="async" alt="Portrait of Richard smiling, in a white Adventure Society polo.">
+  <div>
+    <p class="eyebrow">About</p>
+    <h2 id="about-title">A bit more about me</h2>
+    <p>I started reselling sneakers as a hobby and turned it into ARCA, a small brand with more than 500 sales. At UNSW, a lot of my time outside lectures went into running student societies and volunteering. Professionally I've worked as a junior developer on a TypeScript game engine. On my own time, I'm building Rally.</p>
+    <a class="text-link" href="{{ '/about/' | relative_url }}">More about me {% include icon.html name="arrow" %}</a>
+  </div>
+</section>

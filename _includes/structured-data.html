@@ -1,0 +1,16 @@
+{%- if page.url == '/' or page.url == '/about/' -%}
+{%- assign profile = site.data.profile -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": {{ profile.name | jsonify }},
+  "alternateName": {{ profile.also_known_as | jsonify }},
+  "url": {{ site.url | jsonify }},
+  "image": {{ '/assets/images/photos/headshot.png' | absolute_url | jsonify }},
+  "homeLocation": { "@type": "Place", "name": "Sydney, Australia" },
+  "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of New South Wales" },
+  "sameAs": [{% for pair in profile.links %}{{ pair[1].url | jsonify }}{% unless forloop.last %}, {% endunless %}{% endfor %}]
+}
+</script>
+{%- endif -%}

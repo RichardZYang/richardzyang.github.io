@@ -1,0 +1,72 @@
+# Professional experience, leadership and education, newest first.
+# Keep this in step with the CV in /cv/. `period` is free text, so it can say
+# "From April 2025", "2024 – 2025" or anything else that is accurate.
+
+roles:
+  - title: Junior Software Developer
+    org: Boomerang Studios
+    period: From April 2025
+    summary: >-
+      Front-end feature work in TypeScript inside the studio's custom 2D game
+      engine, shipped in production releases.
+    points:
+      - Event-driven state for feature transitions and UI behaviour.
+      - Reusable UI components and animation controllers built on keyframe sequencing, easing and custom effects timelines.
+      - Extended engine components using object-oriented patterns so features could share them.
+
+  - title: Vice President, Operations
+    org: UNSW Adventure Society
+    period: Sept 2024 – Sept 2025
+    summary: >-
+      Ran operations and marketing with the executive for a society of 700+
+      members, and looked after its website.
+    points:
+      - Built slice-based Next.js components and fixed Prismic and Vercel deployment issues so committee members could edit the site themselves.
+      - Replaced manual bank transfers with a Stripe membership checkout, which brought in more than $7,000.
+      - Led a 40-person internal team of directors and subcommittees across marketing, social media and merchandise.
+
+  - title: Founder
+    org: ARCA
+    period: Ongoing
+    summary: >-
+      An independent brand sourcing and reselling sneakers, apparel and
+      collectibles, with 500+ sales so far.
+    points:
+      - Handle sourcing, branding, fulfilment, the online storefront and customer messages, with a small team.
+    link:
+      label: ARCA
+      url: https://www.arcacollab1.com/about-us
+
+education:
+  - title: Bachelor of Science (Computer Science)
+    org: University of New South Wales
+    note: Dean's Honours List, 2021
+
+skills: [TypeScript, JavaScript, React, Next.js, Python, Django, Java, C, PostgreSQL, Supabase, Rust, Git, Linux]
+
+# Volunteering and student leadership (About page)
+community:
+  - title: CSESoc First Year Camp leader
+    text: >-
+      Mentored first-year Computer Science students as they started uni, and
+      ran the group activities and bonding events that got them talking.
+    image: /assets/images/photos/csesoc-camp.jpg
+    image_alt: A CSESoc camp group of about fifteen students posing on the grass.
+  - title: Yellow Shirt, O-Week (returning volunteer)
+    text: >-
+      One of 200+ volunteers running UNSW's O-Week: answering questions,
+      leading campus tours and pointing new students towards events.
+    image: /assets/images/photos/yellow-shirts.jpg
+    image_alt: O-Week volunteers in yellow shirts posing in front of giant O-WEEK letters.
+  - title: Arc Street Team, senior volunteer
+    text: >-
+      Weekly stalls with 40+ volunteers promoting student life: games,
+      giveaways and culturally themed events.
+    image: /assets/images/photos/street-team.jpg
+    image_alt: About forty Street Team volunteers in green shirts sitting on steps at UNSW.
+  - title: Adventure Society executive
+    text: >-
+      On the executive as VP Operations, working with a 40-person internal
+      team for a community of 700+ members.
+    image: /assets/images/photos/adsoc-team.jpg
+    image_alt: The UNSW Adventure Society team holding a society banner in front of an ivy wall.

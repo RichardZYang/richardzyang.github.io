@@ -1,0 +1,74 @@
+# Software projects other than Rally (Rally has its own page: work/rally/).
+#
+# `featured: true` shows a project on the homepage as well as /work/.
+# `image` is optional; cards without one get a typographic treatment.
+# `contribution` should say what *I* did, and whether it was a team effort.
+
+- slug: adsoc
+  name: UNSW Adventure Society website
+  year: 2024–25
+  summary: >-
+    The society's public site: events, memberships and sponsors, edited by
+    non-technical committee members through Prismic.
+  contribution: >-
+    Maintained and extended it as VP Operations. Built slice-based Next.js
+    components, fixed the Prismic and Vercel deployment, and replaced manual
+    bank transfers with a Stripe membership checkout.
+  stack: [Next.js, Prismic, Stripe, Vercel]
+  image: /assets/images/work/adsoc-site.jpg
+  image_alt: The Adventure Society website's events page, with illustrated posters for a ski trip, City2Surf and paddle boarding.
+  image_fit: cover
+  links:
+    - label: Visit site
+      url: https://www.unswadsoc.com/
+  featured: true
+
+- slug: earnit
+  name: EarnIt
+  year: Hackathon
+  summary: >-
+    A Chrome extension that blocks distracting sites until you earn time back
+    with a real-world challenge, like a set of push-ups checked by your webcam.
+  contribution: >-
+    Built with a team of five. Used MoveNet pose estimation in TensorFlow.js
+    to verify push-ups and pull-ups, and Chrome's Storage, WebRequest and
+    History APIs to keep rules and suggest sites to block.
+  stack: [JavaScript, TensorFlow.js, Chrome Extensions]
+  image: /assets/images/work/earnit.jpg
+  image_alt: The EarnIt extension popup, listing blocked sites, minutes available and suggested sites to block.
+  image_fit: contain
+  links:
+    - label: Devpost
+      url: https://devpost.com/software/earnit-wvalzk
+  featured: true
+
+- slug: torchweaver
+  name: TorchWeaver
+  year: UNSW capstone
+  summary: >-
+    A visual, no-code neural network designer. Drag layers onto a canvas,
+    connect them, and export runnable PyTorch code.
+  contribution: >-
+    Team capstone project, graded 96%. I built the React Flow canvas (layer
+    palette, node configuration panels, connection editing) with real-time
+    validation that stops invalid graphs, and integrated Auth0 with the
+    Django REST API so designs autosave to PostgreSQL.
+  stack: [React, React Flow, Django REST, PostgreSQL, Auth0]
+  links: []
+  featured: true
+
+- slug: uplift
+  name: UpLift
+  year: Hackathon
+  summary: >-
+    A social web app that turns personal health goals into gamified progress,
+    with friends keeping each other accountable.
+  contribution: Built with a team of three.
+  stack: [Web app]
+  image: /assets/images/work/uplift.jpg
+  image_alt: UpLift's main screen showing a user's goals and progress.
+  image_fit: contain
+  links:
+    - label: Devpost
+      url: https://devpost.com/software/uplift-bi4quj
+  featured: false

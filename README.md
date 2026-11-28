@@ -1,20 +1,85 @@
-# Hydejack Starter Kit
+# richardzyang.github.io
 
-A quicker, cleaner way to get started blogging with [Hydejack](https://hydejack.com/).
+Richard Yang's personal site: who I am, what I build (Rally first) and what I
+share as @richardzyang. Plain Jekyll with hand-written layouts and one
+stylesheet, deployed to GitHub Pages by `.github/workflows/jekyll.yml` on every
+push to `master`.
 
-## Quick Start
-### Running locally
-1. Clone repository (git users), or [download] and unzip.
-2. Open terminal, `cd` into root directory (where `_config.yml` is located)
-3. Run `bundle install` [^1]
-4. Run `bundle exec jekyll serve`
-5. Open <http://localhost:4000/hydejack-starter-kit/>
+## Run it locally
 
-## What's next?
-* Open files and read the comments
-* Read the [docs](https://hydejack.com/docs/)
-* Buy the [PRO version](https://hydejack.com/download/) to get the project and resume layout, newsletter subscription box, custom forms, and more.
+```bash
+bundle install
+bundle exec jekyll serve        # http://localhost:4000
+# or, to check exactly what Pages will publish:
+JEKYLL_ENV=production bundle exec jekyll build && python3 -m http.server -d _site 4000
+```
 
-[^1]: Requires Bundler. Install with `gem install bundler`.
+## Where things live
 
-[download]: https://github.com/hydecorp/hydejack-starter-kit/archive/master.zip
+| What | File |
+| --- | --- |
+| Name, email, CV path, nav, social links | `_data/profile.yml` |
+| Projects on Work and the homepage | `_data/projects.yml` |
+| Roles, education, skills, volunteering | `_data/experience.yml` |
+| Creator intro, themes and curated posts | `_data/creator.yml` |
+| Homepage | `index.html` |
+| Work / Rally case study | `work/index.html`, `work/rally/index.html` |
+| Content, About, CV | `content/index.html`, `about/index.html`, `cv/index.html` |
+| Header, footer, cards, icons | `_includes/` |
+| All styles (tokens at the top) | `assets/css/site.css` |
+| Images | `assets/images/{photos,work,rally,og,icons}` |
+
+## Updating content
+
+**Add or change a project.** Edit `_data/projects.yml`. `featured: true` puts it
+on the homepage too (three is the sweet spot). `image` is optional; without one
+the card gets a typographic panel. Say what *you* did in `contribution`, and
+whether it was a team project.
+
+**Update experience.** Edit `_data/experience.yml`. `period` is free text, so
+use whatever is accurate ("From April 2025", "2025 – 2026"). Keep it in step
+with the CV.
+
+**Replace the CV.** Put the new PDF in `cv/` and point `cv:` in
+`_data/profile.yml` at it. Every download button follows. Leave old PDFs in
+place so existing links keep working; add them to the `sitemap: false` list in
+`_config.yml`.
+
+**Add curated posts.** In `_data/creator.yml`, add entries under `posts:` (the
+format is in the comment at the top of that file). Save a still for each post
+in `assets/images/posts/`. Once there's at least one post, a post grid replaces
+the theme tiles on the homepage (first three) and appears on `/content/`. The
+cards are static images that link out: no embeds, no autoplay, no third-party
+scripts.
+
+**Add YouTube.** Uncomment the `youtube` block in `_data/profile.yml` with the
+exact channel URL. It then appears in the footer, the homepage link row and
+`/content/`.
+
+**Update Rally.** The homepage feature is in `index.html` (`#rally`) and the
+case study is `work/rally/index.html`. The "Live" and "Next" lists near the
+end of the case study are the ones to keep current.
+
+### Images
+
+Resize before committing (around 1200px wide for photos, 1600px for desktop
+screenshots) and **strip metadata**: phone photos carry GPS location in their
+EXIF. Re-exporting from Preview with "Remove location info", or any tool that
+re-encodes the pixels, does the job. Use `loading="lazy"` for anything below
+the first screen, and write alt text that says what the picture shows.
+
+## Old URLs
+
+`/projects/` redirects to `/work/` and `/about_me/` to `/about/`, via
+`redirect_from` in those pages' front matter. `/cv/` and every PDF in `cv/` are
+unchanged.
+
+## Credits
+
+The site was originally built on the [Hydejack](https://hydejack.com/) Jekyll
+theme starter kit (GPL-3.0). The current design and code are original and
+don't use the theme. `LICENSE.md`, `NOTICE.md` and `licenses/` are kept from
+that starter kit for attribution. Brand icons are from
+[Simple Icons](https://simpleicons.org/) (CC0). Fonts are Fraunces and
+Instrument Sans from Google Fonts (SIL Open Font License). The Rally logo and
+screenshots are Rally's own.

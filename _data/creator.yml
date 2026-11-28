@@ -1,0 +1,45 @@
+# What I share as @richardzyang.
+#
+# THEMES are always shown. Each can have an image (a real photo of mine) or
+# none, in which case it renders as a text tile.
+#
+# POSTS: leave the list empty until you pick some. When it has entries, a
+# "Recent posts" grid appears on /content/ (and the first three on the
+# homepage). For each post:
+#   1. Save a still from the post (a cover frame or screenshot), ideally
+#      1080px wide, as assets/images/posts/<slug>.jpg. Strip location data.
+#   2. Add an entry below. `platform` is instagram or tiktok.
+#
+# posts:
+#   - title: Building Rally, week one
+#     platform: tiktok
+#     url: https://www.tiktok.com/@richardzyang/video/...
+#     image: /assets/images/posts/rally-week-one.jpg
+#     image_alt: Me at my desk with Rally open on a laptop.
+#     theme: Building
+
+intro: >-
+  On Instagram and TikTok I share what I'm working on and what fills the rest
+  of the week: building software, reselling, sport, travel and everyday life
+  around Sydney.
+
+themes:
+  - name: Building
+    text: Rally and other projects, from first sketch to shipping. What worked, what didn't, what's next.
+    image: /assets/images/rally/landing-mobile.jpg
+    image_alt: Rally's homepage on a phone.
+    image_position: center 92%
+  - name: Reselling
+    text: Sourcing, shooting and selling sneakers and collectibles, and what running ARCA has taught me.
+    image: /assets/images/photos/arca-grid.jpg
+    image_alt: A grid of ARCA's sneaker posts, including Nike Dunks and Air Jordans.
+    image_position: center
+  - name: Travel
+    text: Places I've been lucky enough to see, like this sunset over Busan from Hwangnyeongsan.
+    image: /assets/images/photos/korea-sunset-700.jpg
+    image_alt: Me from behind, looking out over a city at sunset from a mountain lookout.
+    image_position: center 70%
+  - name: Sport & everyday life
+    text: Weekly games, getting outdoors, and the ordinary days in between.
+
+posts: []

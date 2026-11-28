@@ -1,0 +1,18 @@
+{%- comment -%}
+Curated posts from _data/creator.yml. Static thumbnails that link out:
+no embeds, no autoplay, nothing loaded from Instagram or TikTok.
+{%- endcomment -%}
+{%- assign limit = include.limit | default: 99 -%}
+<ul class="post-grid">
+  {%- for post in include.posts limit: limit %}
+  <li class="post-card">
+    <a href="{{ post.url }}" rel="noopener">
+      <img src="{{ post.image | relative_url }}" alt="{{ post.image_alt }}" loading="lazy" decoding="async">
+      <span class="post-card__body">
+        <span class="post-card__meta">{% include icon.html name=post.platform %}{% if post.platform == 'tiktok' %}TikTok{% else %}Instagram{% endif %}{% if post.theme %} · {{ post.theme }}{% endif %}</span>
+        <span class="post-card__title">{{ post.title }}</span>
+      </span>
+    </a>
+  </li>
+  {%- endfor %}
+</ul>

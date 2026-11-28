@@ -1,0 +1,48 @@
+# Who I am, and where to find me. Used in the header, footer, homepage and
+# structured data. Change a link here and it changes everywhere.
+
+name: Richard Yang
+also_known_as: Richard Z Yang
+handle: richardzyang
+location: Sydney, Australia
+email: richardyang2468@gmail.com
+cv: /cv/RichardYang_resume2026.pdf
+
+# Primary navigation, in order. "Contact" jumps to the footer on every page.
+nav:
+  - title: Work
+    url: /work/
+  - title: Content
+    url: /content/
+  - title: About
+    url: /about/
+  - title: Contact
+    url: "#contact"
+
+# `kind` picks the icon in _includes/icon.html
+links:
+  instagram:
+    label: Instagram
+    handle: "@richardzyang"
+    url: https://www.instagram.com/richardzyang/
+    kind: instagram
+  tiktok:
+    label: TikTok
+    handle: "@richardzyang"
+    url: https://www.tiktok.com/@richardzyang
+    kind: tiktok
+  github:
+    label: GitHub
+    handle: RichardZYang
+    url: https://github.com/RichardZYang
+    kind: github
+  linkedin:
+    label: LinkedIn
+    handle: Richard Yang
+    url: https://www.linkedin.com/in/richard-yang-6637a826b
+    kind: linkedin
+  # youtube:  # add once the exact channel URL is confirmed
+  #   label: YouTube
+  #   handle: "@richardzyang"
+  #   url: https://www.youtube.com/@...
+  #   kind: youtube

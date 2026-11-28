@@ -1,0 +1,28 @@
+{%- assign profile = site.data.profile -%}
+<footer class="site-footer" id="contact" tabindex="-1">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-lead">
+        <p class="eyebrow eyebrow--light">Contact</p>
+        <h2 class="footer-title">Say hello.</h2>
+        <p>Building something, hiring, or keen to collaborate? Email is the most reliable way to reach me. For everything else, a DM works too.</p>
+        <a class="button button--light" href="mailto:{{ profile.email }}">
+          {% include icon.html name="mail" %}<span>{{ profile.email }}</span>
+        </a>
+      </div>
+      <div class="footer-links">
+        <h3 class="footer-heading">Elsewhere</h3>
+        <ul class="link-list">
+          {%- for pair in profile.links %}{% assign l = pair[1] %}
+          <li><a href="{{ l.url }}" rel="me noopener">{% include icon.html name=l.kind %}<span>{{ l.label }}</span><span class="link-list__meta">{{ l.handle }}</span></a></li>
+          {%- endfor %}
+          <li><a href="{{ profile.cv | relative_url }}" download>{% include icon.html name="download" %}<span>CV</span><span class="link-list__meta">PDF</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-base">
+      <p>© {{ site.time | date: '%Y' }} {{ profile.name }} · {{ profile.location }}</p>
+      <p><a href="{{ '/' | relative_url }}">Home</a> · <a href="{{ '/work/' | relative_url }}">Work</a> · <a href="{{ '/content/' | relative_url }}">Content</a> · <a href="{{ '/about/' | relative_url }}">About</a> · <a href="{{ '/cv/' | relative_url }}">CV</a></p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,92 @@
+---
+title: About
+description: >-
+  About Richard Yang: UNSW Computer Science graduate in Sydney, software
+  developer, founder of ARCA and builder of Rally.
+permalink: /about/
+redirect_from:
+  - /about_me/
+---
+{%- assign profile = site.data.profile -%}
+{%- assign exp = site.data.experience -%}
+<div class="wrap">
+  <header class="page-intro about-hero">
+    <div>
+      <p class="eyebrow">About</p>
+      <h1>Hi, I'm Richard.</h1>
+      <div class="prose">
+        <p class="lead">I'm a software developer in Sydney. I studied Computer Science at UNSW, I'm building <a href="{{ '/work/rally/' | relative_url }}">Rally</a>, and I post about it, and plenty else, as @{{ profile.handle }}. You'll also see me online as Richard Z Yang.</p>
+        <p>Before any of the software, I was reselling sneakers. What started as a hobby became <strong>ARCA</strong>, a small brand sourcing limited sneakers, apparel and collectibles, now with more than 500 sales. Running it means handling everything from sourcing and photography to fulfilment and customer messages.</p>
+        <p>At university I said yes to a lot: leading first-year camp, volunteering at O-Week and with Arc's Street Team, and serving on the Adventure Society executive, where I also looked after the website. Those roles taught me most of what I know about organising people.</p>
+      </div>
+    </div>
+    <figure class="about-hero__photo">
+      <img src="{{ '/assets/images/photos/headshot.png' | relative_url }}" width="480" height="480" alt="Portrait of Richard smiling, in a white Adventure Society polo." decoding="async">
+      <figcaption>Richard Yang</figcaption>
+    </figure>
+  </header>
+
+  <section class="section section--rule" id="experience" aria-labelledby="experience-heading">
+    <div class="section-head section-head--split">
+      <h2 id="experience-heading">Experience</h2>
+      <a class="text-link" href="{{ profile.cv | relative_url }}" download>Download CV (PDF) {% include icon.html name="download" %}</a>
+    </div>
+    <ol class="timeline">
+      {%- for r in exp.roles %}
+      <li>
+        <p class="timeline__when">{{ r.period }}</p>
+        <div>
+          <h3>{{ r.title }} <span>· {{ r.org }}</span></h3>
+          <p>{{ r.summary }}</p>
+          {%- if r.points %}
+          <ul>{% for pt in r.points %}<li>{{ pt }}</li>{% endfor %}</ul>
+          {%- endif %}
+          {%- if r.link %}<a class="text-link" href="{{ r.link.url }}" rel="noopener">{{ r.link.label }} {% include icon.html name="external" %}</a>{% endif %}
+        </div>
+      </li>
+      {%- endfor %}
+      {%- for e in exp.education %}
+      <li>
+        <p class="timeline__when">Education</p>
+        <div>
+          <h3>{{ e.title }} <span>· {{ e.org }}</span></h3>
+          <p>{{ e.note }}</p>
+        </div>
+      </li>
+      {%- endfor %}
+    </ol>
+    <h3 style="margin-top: 2.5rem;">Tools I use most</h3>
+    <ul class="skill-list">
+      {%- for s in exp.skills %}<li>{{ s }}</li>{% endfor %}
+    </ul>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="community-heading">
+    <div class="section-head">
+      <h2 id="community-heading">Volunteering and student leadership</h2>
+      <p class="section-head__lead">The roles at UNSW that taught me the most about working with people.</p>
+    </div>
+    <ul class="photo-grid">
+      {%- for c in exp.community %}
+      <li>
+        <img src="{{ c.image | relative_url }}" alt="{{ c.image_alt }}" loading="lazy" decoding="async" width="1200" height="800">
+        <h3>{{ c.title }}</h3>
+        <p>{{ c.text }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="arca-heading">
+    <div class="split">
+      <div class="prose">
+        <h2 id="arca-heading">ARCA</h2>
+        <p>ARCA is my reselling business. I source high-demand sneakers, apparel and collectibles and sell them to people who care about them as much as I do. With a small team, I handle the branding, product photos, online storefront, fulfilment and customer messages.</p>
+        <p>It's where I learnt to put the customer first: a good photo, a fast reply, a well-packed box.</p>
+        <p><a class="text-link" href="https://www.arcacollab1.com/about-us" rel="noopener">ARCA's website {% include icon.html name="external" %}</a> <a class="text-link" href="https://www.instagram.com/arcasyd/" rel="noopener">@arcasyd on Instagram {% include icon.html name="external" %}</a></p>
+      </div>
+      <img src="{{ '/assets/images/photos/arca-grid.jpg' | relative_url }}" width="760" height="1004" loading="lazy" decoding="async" style="max-width: 380px; margin-inline: auto;"
+           alt="A grid of ARCA's Instagram posts showing Nike Dunks, Air Jordans and other sneakers.">
+    </div>
+  </section>
+</div>

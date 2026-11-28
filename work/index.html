@@ -1,0 +1,62 @@
+---
+title: Work
+description: >-
+  Software I've built and worked on: Rally, the UNSW Adventure Society
+  website, EarnIt, TorchWeaver and more.
+permalink: /work/
+redirect_from:
+  - /projects/
+---
+{%- assign profile = site.data.profile -%}
+<div class="wrap">
+  <header class="page-intro">
+    <p class="eyebrow">Work</p>
+    <h1>Things I've built, and what I did on each.</h1>
+    <p class="lead">Rally is the project I'm putting the most into. Below it are society, hackathon and university projects, each with what I contributed and who I built it with.</p>
+  </header>
+
+  <section class="rally-row" aria-labelledby="rally-heading">
+    <div>
+      <img class="rally-logo" src="{{ '/assets/images/rally/rally-logo.png' | relative_url }}" alt="" width="160" height="27">
+      <h2 id="rally-heading">Rally</h2>
+      <p>A shared link that holds a game's details and an availability poll. Players answer without an account, the organiser locks in the time, and it becomes a page for who's coming, chat and photos. I design and build it on my own.</p>
+      <ul class="fact-list">
+        <li><span>Role</span> Product, design, engineering and running it</li>
+        <li><span>Stack</span> Next.js, TypeScript, Supabase (Postgres, Auth, RLS), Vercel, Resend</li>
+        <li><span>Status</span> Live at downtorally.com, in active development</li>
+      </ul>
+      <div class="rally-feature__actions">
+        <a class="button button--rally" href="{{ '/work/rally/' | relative_url }}">Read the build story {% include icon.html name="arrow" %}</a>
+        <a class="button button--ghost-rally" href="https://www.downtorally.com/" rel="noopener">Visit Rally {% include icon.html name="external" %}</a>
+      </div>
+    </div>
+    <img class="rally-row__shot" src="{{ '/assets/images/rally/landing-desktop.jpg' | relative_url }}" width="1600" height="1000" loading="lazy" decoding="async" alt="Rally's homepage: 'Less back and forth. More good times.' beside an illustration of a sports team.">
+  </section>
+
+  <section class="section" aria-labelledby="projects-heading">
+    <div class="section-head">
+      <h2 id="projects-heading">Other projects</h2>
+      <p class="section-head__lead">Team efforts are marked as such, and "My part" is what I personally did.</p>
+    </div>
+    <div class="card-grid">
+      {%- for p in site.data.projects %}
+        {% include project-card.html project=p detail=true %}
+      {%- endfor %}
+    </div>
+  </section>
+
+  <section class="section section--rule" aria-labelledby="more-heading">
+    <div class="split">
+      <div class="prose">
+        <h2 id="more-heading">Professional work and the rest</h2>
+        <p>Most of my professional code isn't public. My roles, including front-end work on a TypeScript game engine at Boomerang Studios, are on the <a href="{{ '/about/#experience' | relative_url }}">About page</a> and in my <a href="{{ '/cv/' | relative_url }}">CV</a>.</p>
+        <p>Smaller experiments and coursework live on <a href="{{ profile.links.github.url }}" rel="me noopener">GitHub</a>.</p>
+      </div>
+      <div class="cv-actions">
+        <a class="button" href="{{ profile.cv | relative_url }}" download>{% include icon.html name="download" %} Download CV</a>
+        <a class="button button--ghost" href="{{ profile.links.github.url }}" rel="me noopener">{% include icon.html name="github" %} GitHub</a>
+        <a class="button button--ghost" href="{{ profile.links.linkedin.url }}" rel="me noopener">{% include icon.html name="linkedin" %} LinkedIn</a>
+      </div>
+    </div>
+  </section>
+</div>

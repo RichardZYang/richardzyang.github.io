@@ -1,0 +1,201 @@
+---
+title: "Rally case study"
+description: >-
+  How I designed and built Rally, a shared-link app for organising casual sport
+  and get-togethers, with Next.js, TypeScript, Supabase and Vercel.
+permalink: /work/rally/
+image: /assets/images/og/rally-case-study.jpg
+body_class: page-case
+---
+<article class="case">
+  <header class="case-hero">
+    <div class="wrap">
+      <p class="crumb"><a href="{{ '/work/' | relative_url }}">Work</a> / Rally</p>
+      <h1>One link from <em>“are we down?”</em> to “it’s locked in”.</h1>
+      <p class="lead">Rally is a web app for organising casual sport and get-togethers. You send one link, everyone marks when they’re free, and you lock in the time. I started it in September 2026 and design, build and run it myself.</p>
+      <div class="case-hero__actions">
+        <a class="button button--rally" href="https://www.downtorally.com/" rel="noopener">Visit Rally {% include icon.html name="external" %}</a>
+        <a class="button button--ghost-rally" href="#decisions">Jump to engineering decisions</a>
+      </div>
+      <dl class="case-meta">
+        <div><dt>My role</dt><dd>Solo: product, design, front end, database, deployment and testing</dd></div>
+        <div><dt>Stack</dt><dd>Next.js (App Router), TypeScript, Tailwind, Supabase (Postgres, Auth, RLS, Storage), Vercel, Resend</dd></div>
+        <div><dt>Status</dt><dd>Live at downtorally.com and in active development</dd></div>
+        <div><dt>Source</dt><dd>Private repository, but happy to walk through it</dd></div>
+      </dl>
+      <figure class="case-hero__shot">
+        <img src="{{ '/assets/images/rally/landing-desktop.jpg' | relative_url }}" width="1600" height="1000" decoding="async"
+             alt="Rally's homepage on desktop: 'Less back and forth. More good times.' with Create a Rally and Find a game buttons.">
+      </figure>
+    </div>
+  </header>
+
+  <section class="case-section wrap" aria-labelledby="problem">
+    <div>
+      <div class="prose">
+        <p class="eyebrow">The problem</p>
+        <h2 id="problem">Organising a casual game shouldn't take forty messages.</h2>
+        <p>A social game of futsal or a weekend hit of tennis usually gets organised in a group chat. Someone suggests a time, a few people reply, others go quiet, someone else suggests a different day, and the organiser ends up scrolling back to work out who said what.</p>
+        <p>Rally is for that organiser and the mates they're trying to wrangle. The people answering usually open the link inside a messaging app's built-in browser, often for the first time and without an account. That shaped a lot of the decisions below: answering has to be instant, and nothing can depend on being logged in.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section wrap" aria-labelledby="journey">
+    <div class="prose">
+      <p class="eyebrow">How it works</p>
+      <h2 id="journey">The core journey</h2>
+      <p>The organiser sets up a Rally and shares one link. Players tap the times they're free. Rally ranks the windows that suit the most people for the whole game, and once the organiser locks one in, the same link becomes the event page.</p>
+    </div>
+    <ol class="journey">
+      <li>
+        <figure><img src="{{ '/assets/images/rally/step-1-set-up.jpg' | relative_url }}" width="740" height="880" loading="lazy" decoding="async" alt="The create form: event name, event type and a calendar with three dates selected."></figure>
+        <h3>Set it up</h3>
+        <p>Name the game, pick the sport, choose candidate dates and a time range. Venues you've used before are suggested from your own browser.</p>
+      </li>
+      <li>
+        <figure><img src="{{ '/assets/images/rally/step-2-share.jpg' | relative_url }}" width="740" height="880" loading="lazy" decoding="async" alt="The share card with a link and Copy and Share buttons, above a 'Can you make it?' card with I'm in and Can't make it buttons."></figure>
+        <h3>Share the link</h3>
+        <p>Drop it in the group chat. Anyone with the link can answer with just a name. No account, no app download.</p>
+      </li>
+      <li>
+        <figure><img src="{{ '/assets/images/rally/step-3-lock-in.jpg' | relative_url }}" width="740" height="880" loading="lazy" decoding="async" alt="An availability heatmap with the best time outlined, above a dark 'It's locked in' card showing the date and who's coming."></figure>
+        <h3>Lock it in</h3>
+        <p>The heatmap shows who's free when. Lock in a time and the page flips from "when are you free?" to "can you make it?", with calendar links and directions.</p>
+      </li>
+    </ol>
+    <p class="caption-note">Screens captured from Rally's live homepage walkthrough, which uses sample data. The names and counts are illustrative, not real usage.</p>
+
+    <div class="duo">
+      <figure>
+        <img src="{{ '/assets/images/rally/discover-desktop.jpg' | relative_url }}" width="1600" height="1000" loading="lazy" decoding="async"
+             alt="Rally's Discover page, blurred behind a 'Find your next Rally: log in to explore' prompt.">
+        <figcaption>Discover, logged out. Public games and games your mates are in sit behind a login, so private plans stay private.</figcaption>
+      </figure>
+      <figure>
+        <img src="{{ '/assets/images/rally/login-mobile.jpg' | relative_url }}" width="780" height="1688" loading="lazy" decoding="async"
+             style="max-width: 260px;"
+             alt="Rally's log-in screen on a phone, offering Continue with Google or an email code.">
+        <figcaption>Log in with Google or a six-digit email code.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="case-section wrap" aria-labelledby="architecture">
+    <div class="prose">
+      <p class="eyebrow">Architecture</p>
+      <h2 id="architecture">A small stack, with the rules kept in the database</h2>
+      <p>Rally is a Next.js app on Vercel. Pages are rendered on the server and changes go through server actions. The browser never talks to Supabase directly. Anything a guest does runs on the server with a key that never leaves it. Anything account-shaped runs <em>as the logged-in person</em>, so Postgres row-level security decides what comes back.</p>
+    </div>
+    <ul class="arch">
+      <li><strong>Next.js + TypeScript</strong><span>Server components, server actions, Zod validation, Tailwind. Deployed on Vercel, where <code>main</code> goes to production and every branch gets a preview.</span></li>
+      <li><strong>Supabase Postgres</strong><span>Events, answers, accounts and mates, with RLS policies and security-definer functions for anything that crosses users.</span></li>
+      <li><strong>Supabase Auth</strong><span>Google sign-in or a six-digit email code, with the verified session read on the server for every write.</span></li>
+      <li><strong>Storage + Resend</strong><span>Chat photos and cover images in Supabase Storage, and lock-in emails sent through Resend.</span></li>
+      <li><strong>Tests</strong><span>Vitest for the scheduling logic, the real SQL migrations run in-process on PGlite to test the access rules, and Playwright for end-to-end journeys.</span></li>
+    </ul>
+  </section>
+
+  <section class="case-section wrap" aria-labelledby="decisions" id="decisions-section">
+    <div class="prose">
+      <p class="eyebrow">Decisions</p>
+      <h2 id="decisions">Engineering and product decisions</h2>
+      <p>The interesting problems were less about scheduling and more about trust: who can see a game, who can change it, and what counts as "coming". Open any decision for the detail.</p>
+    </div>
+    <div class="decisions" id="decision-list">
+      <details class="decision" open>
+        <summary><span class="decision__num">01</span><h3>Accounts to organise, never to answer</h3></summary>
+        <div class="decision__body">
+          <p>Creating a Rally needs an account. The new event's owner comes from the verified session, never from anything the browser sends. Answering never needs one. Asking every player to sign up inside a chat app's browser would lose most of them at the first screen.</p>
+          <p>Guests get a random token, stored only as a SHA-256 hash and carried in an HttpOnly cookie, so they can come back and change their answer. Logging in never answers, joins or links anything on its own. Linking an old guest answer to an account takes proof: the token from the device that made it.</p>
+        </div>
+      </details>
+      <details class="decision">
+        <summary><span class="decision__num">02</span><h3>An email code instead of a magic link</h3></summary>
+        <div class="decision__body">
+          <p>Most people meet Rally inside a messaging app's built-in browser. A magic link opens in the mail app's browser instead, which logs in the wrong place. A six-digit code is typed back into the same tab, so the session lands where the person actually is.</p>
+        </div>
+      </details>
+      <details class="decision">
+        <summary><span class="decision__num">03</span><h3>Visibility controls discovery, not access</h3></summary>
+        <div class="decision__body">
+          <p>Every Rally is <strong>Link only</strong> (the default), <strong>Mates &amp; their mates</strong>, or <strong>Everyone on Rally</strong>. Whatever the setting, anyone with the link can still open it and answer, because that's how group chats already work. Visibility only decides who can <em>find</em> it in Discover. Only the owning account can change it, and the update runs as that person so the database refuses anyone else.</p>
+        </div>
+      </details>
+      <details class="decision">
+        <summary><span class="decision__num">04</span><h3>Discovery through mates, up to two degrees</h3></summary>
+        <div class="decision__body">
+          <p>A "Mates &amp; their mates" Rally can be discovered by its members, their mates, and their mates' mates, and no further. Members are the organiser plus anyone with an account who hasn't declined. Only accepted connections count. Pending requests, shared events and social handles don't.</p>
+          <p>It's one SQL function, <code>discover_events</code>, that filters <em>before</em> it pages, so pages are always full and never repeat. Each card explains why it's there using only the viewer's own mates' names ("Sam is in"), so it never leaks who's connected to whom.</p>
+        </div>
+      </details>
+      <details class="decision">
+        <summary><span class="decision__num">05</span><h3>Ownership and authorisation in the database</h3></summary>
+        <div class="decision__body">
+          <p>An event answers to its owner (and an admin) on any device. Older events from before accounts keep their organiser token and password until their creator links them, and that needs the original device's token, not the password, which may have been shared around.</p>
+          <p>A trigger stops an owner or a linked answer from moving to a different account, and a unique index allows one answer per account per event. The anonymous role can read nothing at all. The grants are listed in one migration, so the access model is visible in one place.</p>
+        </div>
+      </details>
+      <details class="decision">
+        <summary><span class="decision__num">06</span><h3>From "when are you free?" to "are you in?"</h3></summary>
+        <div class="decision__body">
+          <p>Availability is stored as wall-clock time in the event's own timezone ("7pm at the venue"), so there's no daylight-saving maths to get wrong. Recommendations are duration-aware: a two-hour game is never suggested for a slot where people are only free for the first half.</p>
+          <p>Once a time is locked in, "I'm in" and "Can't make it" are stored as <strong>attendance against that exact time</strong>. Being free isn't treated as a yes. If the organiser moves the game, old answers stop counting rather than carrying over to a time nobody agreed to. People who are free but haven't said so are listed separately, so the organiser knows who to nudge.</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section class="case-section wrap" aria-labelledby="status">
+    <div class="prose">
+      <p class="eyebrow">Shipped and ongoing</p>
+      <h2 id="status">Where it's at</h2>
+      <p>Everything below is merged into the branch that deploys to downtorally.com. There are no usage numbers here on purpose. Rally is early, and I'd rather show the product than inflate it.</p>
+    </div>
+    <div class="status-cols">
+      <div class="status-card">
+        <h3>Live</h3>
+        <ul>
+          <li>Availability polls, duration-aware suggestions and lock-in</li>
+          <li>Accounts with Google or an email code, and organiser ownership</li>
+          <li>Link only, Mates and Everyone visibility, with Discover</li>
+          <li>Mates: requests, invite links and adding people from shared games</li>
+          <li>Lock-in emails to everyone who answered with an account</li>
+          <li>Most recent: a chat and photo wall on every Rally, with a cover photo the organiser picks</li>
+        </ul>
+      </div>
+      <div class="status-card status-card--next">
+        <h3>Next</h3>
+        <ul>
+          <li>Putting Rally in front of more real groups, and learning from how organisers actually use it</li>
+          <li>Polishing the event page and organiser tools as that feedback comes in</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-section wrap" aria-labelledby="lessons">
+    <div class="split">
+      <div class="prose">
+        <p class="eyebrow">Trade-offs and lessons</p>
+        <h2 id="lessons">What building it has taught me</h2>
+        <ul>
+          <li><strong>Where the link is opened matters as much as what's behind it.</strong> Designing for in-app browsers changed the login method, the guest model and how much fits on the first screen.</li>
+          <li><strong>Keep one source of truth for as long as you can.</strong> Locking in started as "the same availability, filtered to one window". It became its own attendance answer once "free" and "coming" clearly meant different things, and I made that change deliberately.</li>
+          <li><strong>Put access rules where they can't be skipped.</strong> Writing visibility and discovery as SQL functions with row-level security, and testing them against the real migrations, means the UI can't accidentally show something it shouldn't.</li>
+          <li><strong>Honest limits beat clever ones.</strong> Old events whose creating device is gone stay link-only with their password. Guessing ownership from a name would have been friendlier and wrong.</li>
+        </ul>
+      </div>
+      <div class="case-end">
+        <div>
+          <h2>See it for yourself</h2>
+          <p>Make a Rally for your next game, or ask me how any of this works.</p>
+        </div>
+        <div class="rally-feature__actions">
+          <a class="button button--rally" href="https://www.downtorally.com/" rel="noopener">Visit Rally {% include icon.html name="external" %}</a>
+          <a class="button button--ghost-rally" href="#contact">Get in touch</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</article>

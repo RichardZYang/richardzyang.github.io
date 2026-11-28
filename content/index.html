@@ -1,0 +1,49 @@
+---
+title: Content
+description: >-
+  What Richard Yang shares as @richardzyang on Instagram and TikTok: building
+  projects, reselling, sport, travel and everyday life.
+permalink: /content/
+---
+{%- assign profile = site.data.profile -%}
+{%- assign creator = site.data.creator -%}
+<div class="wrap">
+  <header class="page-intro">
+    <p class="eyebrow">@{{ profile.handle }}</p>
+    <h1>Sharing the process, as it happens.</h1>
+    <p class="lead">{{ creator.intro }} It's the same person as the rest of this site, just with more sneakers and sunsets.</p>
+    <div class="profile-cta">
+      <a class="profile-chip" href="{{ profile.links.instagram.url }}" rel="me noopener">{% include icon.html name="instagram" %}<span><strong>Instagram</strong> {{ profile.links.instagram.handle }}</span></a>
+      <a class="profile-chip" href="{{ profile.links.tiktok.url }}" rel="me noopener">{% include icon.html name="tiktok" %}<span><strong>TikTok</strong> {{ profile.links.tiktok.handle }}</span></a>
+      {%- if profile.links.youtube %}
+      <a class="profile-chip" href="{{ profile.links.youtube.url }}" rel="me noopener">{% include icon.html name="youtube" %}<span><strong>YouTube</strong> {{ profile.links.youtube.handle }}</span></a>
+      {%- endif %}
+    </div>
+  </header>
+
+  {%- if creator.posts.size > 0 %}
+  <section class="section" aria-labelledby="posts-heading">
+    <div class="section-head"><h2 id="posts-heading">A few posts</h2></div>
+    {% include post-grid.html posts=creator.posts %}
+  </section>
+  {%- endif %}
+
+  <section class="section{% if creator.posts.size > 0 %} section--rule{% endif %}" aria-labelledby="themes-heading" style="padding-top: 1rem;">
+    <div class="section-head"><h2 id="themes-heading">What you'll find</h2></div>
+    {% include theme-grid.html themes=creator.themes %}
+  </section>
+
+  <section class="section section--rule" aria-labelledby="why-heading">
+    <div class="split split--media-first">
+      <figure style="margin: 0;">
+        <img src="{{ '/assets/images/photos/sneaker-shoot.jpg' | relative_url }}" width="1100" height="733" loading="lazy" decoding="async"
+             alt="Three cropped photos of a sage-green New Balance sneaker, laid out like windows on a dark background.">
+      </figure>
+      <div class="prose">
+        <h2 id="why-heading">Why share it</h2>
+        <p>Reselling taught me that people care about how something was found, photographed and packed, not just the end result. Software is the same. Posting the process keeps me honest about what I'm actually getting done, and it's how a lot of good conversations start.</p>
+        <p>If something I've posted is useful, or you're working on something similar, <a href="#contact">say hello</a>.</p>
+      </div>
+    </div>
+  </section>
+</div>

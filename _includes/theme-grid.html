@@ -1,0 +1,13 @@
+<ul class="theme-grid">
+  {%- for t in include.themes %}
+  <li class="theme-tile{% unless t.image %} theme-tile--text{% endunless %}">
+    {%- if t.image %}
+    <img src="{{ t.image | relative_url }}" alt="{{ t.image_alt }}" loading="lazy" decoding="async"{% if t.image_position %} style="object-position: {{ t.image_position }}"{% endif %}>
+    {%- endif %}
+    <div class="theme-tile__body">
+      <h3>{{ t.name }}</h3>
+      <p>{{ t.text }}</p>
+    </div>
+  </li>
+  {%- endfor %}
+</ul>
