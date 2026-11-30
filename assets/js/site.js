@@ -41,55 +41,70 @@
   function lerp(a, b, t) { return a + (b - a) * t; }
 
   /* Mini Richard ---------------------------------------------------------- */
+  // A round scene badge with me popping out of the top. The scene, outfit and
+  // prop follow the photo in front; a click plays that scene's trick.
   function miniMe(root) {
     var svg = root.querySelector("svg");
+    var badge = root.querySelector(".mm2-badge");
+    var chars = Array.prototype.slice.call(root.querySelectorAll(".mm2-char"));
     var head = root.querySelector(".mm-head");
     var eyes = root.querySelector(".mm-eyes");
     var pupils = root.querySelector(".mm-pupils");
     var arm = root.querySelector(".mm-arm");
     var mouth = root.querySelector(".mm-mouth");
     var mouthOpen = root.querySelector(".mm-mouth-open");
-    var flash = root.querySelector(".mm-flash");
-    var props = {};
-    Array.prototype.forEach.call(root.querySelectorAll("[data-prop]"), function (g) { props[g.getAttribute("data-prop")] = g; });
+    var flash = root.querySelector(".mm2-flash");
+    var ball = root.querySelector(".mm2-ball__body");
+    var ballShadow = root.querySelector(".mm2-ball ellipse");
+    var cap = root.querySelector(".mm2-cap");
+    var camera = root.querySelector(".mm2-camera");
+    var sparkles = root.querySelector(".mm2-sparkles");
+    var confettiG = root.querySelector(".mm2-confetti");
+    var bubble = root.querySelector(".mm2-bubble");
+    var toggles = Array.prototype.slice.call(root.querySelectorAll("[data-on]"));
+    var NS = "http://www.w3.org/2000/svg";
+    var LINES = { busan: "G'day!", football: "Who's in?", sneakers: "Got the shot!", graduation: "Hats off!" };
 
-    var active = true, waving = false, blinkTimer = null, reactTimer = null;
-    var restGaze = { x: 0.5, y: -1 };       // glancing up at the photos
+    var scene = root.getAttribute("data-scene") || "busan";
+    var active = true, busy = false, blinkTimer = null, reactTimer = null, bubbleTimer = null;
+    var restGaze = { x: 0.5, y: -1 };
     var gaze = { x: restGaze.x, y: restGaze.y }, target = { x: restGaze.x, y: restGaze.y };
-    var lastPointer = 0, rafId = null;
+    var lastPointer = 0, rafId = null, lift = 0;
 
     function setPupils(x, y) { pupils.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")"); }
     function setArm(a) { arm.setAttribute("transform", a ? "rotate(" + a.toFixed(1) + " 91 109)" : ""); }
     function setHead(a) { head.setAttribute("transform", a ? "rotate(" + a.toFixed(2) + " 60 84)" : ""); }
     function setMouth(open) { mouth.style.opacity = open ? 0 : 1; mouthOpen.style.opacity = open ? 1 : 0; }
+    function setChars(dy) { chars.forEach(function (g) { g.setAttribute("transform", "translate(20 " + (10 + dy).toFixed(2) + ")"); }); }
+    function setFlip(s) { badge.setAttribute("transform", s === 1 ? "" : "translate(80 0) scale(" + Math.max(s, 0.001).toFixed(3) + " 1) translate(-80 0)"); }
+    function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
     setPupils(gaze.x, gaze.y);
 
-    // Eyes follow the pointer, a couple of units at most.
-    function loop() {
+    // Idle: breathing, and eyes that follow the pointer.
+    function loop(now) {
       rafId = null;
-      if (!active) return;
+      if (!active || !motionOK()) return;
       if (Date.now() - lastPointer > 4000) { target.x = restGaze.x; target.y = restGaze.y; }
-      gaze.x = lerp(gaze.x, target.x, 0.18);
-      gaze.y = lerp(gaze.y, target.y, 0.18);
+      gaze.x = lerp(gaze.x, target.x, 0.16);
+      gaze.y = lerp(gaze.y, target.y, 0.16);
       setPupils(gaze.x, gaze.y);
-      if (Math.abs(gaze.x - target.x) > 0.01 || Math.abs(gaze.y - target.y) > 0.01) rafId = requestAnimationFrame(loop);
+      setChars(Math.sin(now / 700) * 0.8 + lift);
+      rafId = requestAnimationFrame(loop);
     }
     function kick() { if (!rafId && active && motionOK()) rafId = requestAnimationFrame(loop); }
     function onPointer(e) {
       if (!active || !motionOK()) return;
       var r = svg.getBoundingClientRect();
-      var cx = r.left + r.width * (80 / 140), cy = r.top + r.height * (62 / 128); // between the eyes
+      var cx = r.left + r.width * (80 / 160), cy = r.top + r.height * (72 / 176);
       var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1;
       var reach = Math.min(1, d / 260);
       target.x = (dx / d) * 1.9 * reach;
       target.y = (dy / d) * 1.3 * reach;
       lastPointer = Date.now();
-      kick();
     }
     window.addEventListener("pointermove", onPointer, { passive: true });
     window.addEventListener("pointerdown", onPointer, { passive: true });
 
-    // Blinking, now and then.
     function blink() {
       return tween(150, function (t) {
         var s = 1 - 0.9 * Math.sin(t * Math.PI);
@@ -100,91 +115,187 @@
       clearTimeout(blinkTimer);
       if (!active || !motionOK()) return;
       blinkTimer = setTimeout(function () {
-        blink().then(function () {
-          if (Math.random() < 0.2) return new Promise(function (r) { setTimeout(r, 120); }).then(blink);
-        }).then(scheduleBlink);
+        blink().then(function () { if (Math.random() < 0.2) return wait(120).then(blink); }).then(scheduleBlink);
       }, 2600 + Math.random() * 3800);
     }
 
-    // A wave: raise, two small shakes, lower.
+    // Speech bubble
+    function say(text, ms) {
+      clearTimeout(bubbleTimer);
+      bubble.textContent = text;
+      bubble.classList.add("is-on");
+      bubbleTimer = setTimeout(function () { bubble.classList.remove("is-on"); }, ms || 1800);
+    }
+
+    // Confetti
+    var COLOURS = ["#2c5a4b", "#c9a24a", "#ef8a5b", "#93cde6", "#e39a7e", "#4f7a43"];
+    var bits = [];
+    for (var i = 0; i < 22; i++) {
+      var rct = document.createElementNS(NS, "rect");
+      rct.setAttribute("width", i % 3 ? "3.2" : "2.2");
+      rct.setAttribute("height", i % 3 ? "5" : "2.2");
+      rct.setAttribute("rx", i % 3 ? ".6" : "1.1");
+      rct.setAttribute("fill", COLOURS[i % COLOURS.length]);
+      rct.setAttribute("opacity", "0");
+      confettiG.appendChild(rct);
+      bits.push(rct);
+    }
+    function confetti(ox, oy) {
+      var conf = bits.map(function (el, i) {
+        var a = -Math.PI / 2 + (i / bits.length - 0.5) * 2.6 + (Math.random() - 0.5) * 0.4;
+        var v = 55 + Math.random() * 45;
+        return { el: el, vx: Math.cos(a) * v, vy: Math.sin(a) * v, spin: (Math.random() - 0.5) * 900 };
+      });
+      return tween(1300, function (t) {
+        conf.forEach(function (c) {
+          var x = ox + c.vx * t * 1.3, y = oy + c.vy * t * 1.3 + 150 * t * t;
+          c.el.setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + (c.spin * t).toFixed(0) + ")");
+          c.el.setAttribute("opacity", t < 0.7 ? "1" : ((1 - t) / 0.3).toFixed(2));
+        });
+      }, function (t) { return t; }).then(function () { bits.forEach(function (b) { b.setAttribute("opacity", "0"); }); });
+    }
+
+    // Wave (the Busan trick, and the reduced-motion pose for every scene)
     function wave() {
-      if (waving) return;
-      waving = true;
+      return tween(300, function (t) { setArm(lerp(0, -150, t)); setHead(lerp(0, -4, t)); }, easeOutBack)
+        .then(function () { return tween(170, function (t) { setArm(lerp(-150, -126, t)); }); })
+        .then(function () { return tween(170, function (t) { setArm(lerp(-126, -152, t)); }); })
+        .then(function () { return tween(170, function (t) { setArm(lerp(-152, -128, t)); }); })
+        .then(function () { return tween(170, function (t) { setArm(lerp(-128, -148, t)); }); })
+        .then(function () { return tween(360, function (t) { setArm(lerp(-148, 0, t)); setHead(lerp(-4, 0, t)); }); });
+    }
+
+    // Keepy-uppies off the head
+    var BALL = { x: 38, y: 147 }, TOP = { x: 80, y: 26 };
+    function setBall(x, y, r) {
+      ball.setAttribute("transform", "translate(" + (x - BALL.x).toFixed(1) + " " + (y - BALL.y).toFixed(1) + ") rotate(" + r.toFixed(0) + " " + BALL.x + " " + BALL.y + ")");
+      ballShadow.setAttribute("opacity", (0.25 * Math.max(0, 1 - (BALL.y - y) / 60)).toFixed(2));
+    }
+    function header(t0) {
+      setHead(-5); lift = -2;
+      return tween(320, function (t) {
+        var y = TOP.y - 30 * Math.sin(t * Math.PI);
+        setBall(TOP.x, y, t0 + t * 200);
+        if (t > 0.25) { setHead(lerp(-5, 0, (t - 0.25) / 0.75)); lift = lerp(-2, 0, t); }
+      }, function (t) { return t; });
+    }
+    function keepyUppy() {
+      return tween(420, function (t) {
+        setBall(lerp(BALL.x, TOP.x, t), lerp(BALL.y, TOP.y, t) - 40 * Math.sin(t * Math.PI), t * 360);
+      }, function (t) { return t; })
+        .then(function () { return header(360); })
+        .then(function () { return header(560); })
+        .then(function () { return header(760); })
+        .then(function () {
+          return tween(520, function (t) {
+            var x = lerp(TOP.x, BALL.x, t), y = lerp(TOP.y, BALL.y, t * t);
+            setBall(x, y - 18 * Math.sin(t * Math.PI), 960 + t * 300);
+          }, function (t) { return t; });
+        })
+        .then(function () { return tween(260, function (t) { setBall(BALL.x, BALL.y - 7 * Math.sin(t * Math.PI), 0); }); })
+        .then(function () { ball.removeAttribute("transform"); ballShadow.setAttribute("opacity", ".25"); lift = 0; setHead(0); });
+    }
+
+    // Camera up, flash, sparkles
+    function snap() {
+      return tween(260, function (t) {
+        camera.setAttribute("transform", "translate(0 " + lerp(0, -5, t).toFixed(2) + ") translate(60 116) scale(" + lerp(1, 1.12, t).toFixed(3) + ") translate(-60 -116)");
+      }, easeOutBack)
+        .then(function () {
+          return tween(520, function (t) {
+            flash.setAttribute("opacity", (t < 0.15 ? t / 0.15 * 0.95 : 0.95 * (1 - (t - 0.15) / 0.85)).toFixed(2));
+            sparkles.setAttribute("opacity", Math.sin(t * Math.PI).toFixed(2));
+            var s = lerp(0.4, 1.3, t);
+            sparkles.setAttribute("transform", "translate(80 100) scale(" + s.toFixed(2) + ") translate(-80 -100)");
+          }, function (t) { return t; });
+        })
+        .then(function () { return tween(300, function (t) { camera.setAttribute("transform", "translate(0 " + lerp(-5, 0, t).toFixed(2) + ")"); }); })
+        .then(function () { camera.removeAttribute("transform"); flash.setAttribute("opacity", "0"); sparkles.setAttribute("opacity", "0"); });
+    }
+
+    // Cap toss, with confetti
+    function capToss() {
+      confetti(80, 40);
+      return tween(560, function (t) {
+        cap.setAttribute("transform", "translate(0 " + (-110 * t * (2 - t)).toFixed(1) + ") rotate(" + (t * 400).toFixed(0) + " 60 26)");
+      }, function (t) { return t; })
+        .then(function () {
+          return tween(640, function (t) {
+            cap.setAttribute("transform", "translate(0 " + lerp(-110, 0, t * t).toFixed(1) + ") rotate(" + lerp(400, 720, t).toFixed(0) + " 60 26)");
+          }, function (t) { return t; });
+        })
+        .then(function () {
+          cap.removeAttribute("transform");
+          return tween(260, function (t) { lift = Math.sin(t * Math.PI) * 2; setHead(Math.sin(t * Math.PI) * 3); });
+        })
+        .then(function () { lift = 0; setHead(0); });
+    }
+
+    function trick() {
+      if (busy) return;
+      busy = true;
       setMouth(true);
-      if (!motionOK()) {
-        setArm(-145);
-        setTimeout(function () { setArm(0); setMouth(false); waving = false; }, 1100);
-        return;
-      }
-      target.x = 0; target.y = 0; lastPointer = Date.now(); kick();
-      var a = 0;
-      tween(320, function (t) { a = lerp(0, -150, t); setArm(a); setHead(lerp(0, -3, t)); }, easeOutBack)
-        .then(function () { return tween(170, function (t) { setArm(lerp(-150, -128, t)); }); })
-        .then(function () { return tween(170, function (t) { setArm(lerp(-128, -152, t)); }); })
-        .then(function () { return tween(170, function (t) { setArm(lerp(-152, -130, t)); }); })
-        .then(function () { return tween(170, function (t) { setArm(lerp(-130, -148, t)); }); })
-        .then(function () { return tween(380, function (t) { setArm(lerp(-148, 0, t)); setHead(lerp(-3, 0, t)); }); })
-        .then(function () { setArm(0); setHead(0); setMouth(false); waving = false; });
+      say(LINES[scene] || "Hey!");
+      var done = function () { setMouth(false); setArm(0); setHead(0); busy = false; };
+      if (!motionOK()) { setArm(-145); setTimeout(done, 1400); return; }
+      target.x = 0; target.y = 0; lastPointer = Date.now();
+      var run = scene === "football" ? keepyUppy() : scene === "sneakers" ? snap() : scene === "graduation" ? capToss() : wave();
+      if (scene === "busan") confetti(112, 72);
+      run.then(done, done);
     }
     root.setAttribute("role", "button");
     root.setAttribute("tabindex", "0");
-    root.setAttribute("aria-label", "Mini Richard, an illustrated me. Press to wave hello.");
-    root.addEventListener("click", wave);
+    root.setAttribute("aria-label", "Mini Richard, an illustrated me. Press for a trick.");
+    root.addEventListener("click", trick);
     root.addEventListener("keydown", function (e) {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wave(); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trick(); }
     });
 
-    // React to the photo in front: show its prop, with a small gesture.
-    function showProp(name) {
-      Object.keys(props).forEach(function (k) {
-        props[k].classList.toggle("is-on", k === name);
-        props[k].removeAttribute("transform");
+    // Scene changes: the badge flips like a coin and comes back in the new scene.
+    function apply(name) {
+      scene = name;
+      root.setAttribute("data-scene", name);
+      toggles.forEach(function (el) {
+        el.classList.toggle("is-on", (" " + el.getAttribute("data-on") + " ").indexOf(" " + name + " ") !== -1);
       });
+      [ball, cap, camera].forEach(function (el) { el.removeAttribute("transform"); });
     }
-    function react(name) {
-      var g = props[name];
-      if (!g || !active || !motionOK()) return;
-      target.x = restGaze.x; target.y = restGaze.y - 0.3; lastPointer = 0; kick();
-      if (!waving) tween(520, function (t) { setHead(Math.sin(t * Math.PI) * 4); });
-      if (name === "sport") {
-        tween(700, function (t) {
-          var y = -16 * Math.abs(Math.cos(t * Math.PI * 1.5)) * (1 - t);
-          g.setAttribute("transform", "translate(0 " + y.toFixed(2) + ")");
-        }, function (t) { return t; });
-      } else if (name === "cap") {
-        tween(420, function (t) {
-          g.setAttribute("transform", "translate(0 " + lerp(-14, 0, t).toFixed(2) + ")");
-        }, easeOutBack);
-      } else if (name === "camera") {
-        tween(300, function (t) {
-          var s = lerp(0.82, 1, t);
-          g.setAttribute("transform", "translate(51 114) scale(" + s.toFixed(3) + ") translate(-51 -114)");
-        }, easeOutBack).then(function () {
-          return tween(380, function (t) { flash.setAttribute("opacity", (Math.sin(t * Math.PI) * 0.9).toFixed(2)); });
-        });
-      }
+    var flipping = false, pending = scene;
+    function flipTo(name) {
+      pending = name;
+      if (flipping) return;
+      flipping = true;
+      tween(150, function (t) { setFlip(1 - t); }, function (t) { return t * t; })
+        .then(function () { apply(pending); return tween(340, function (t) { setFlip(t); }, easeOutBack); })
+        .then(function () { setFlip(1); flipping = false; if (pending !== scene) flipTo(pending); });
+    }
+    function react() {
+      if (!active || !motionOK() || busy) return;
+      tween(420, function (t) { lift = -5 * Math.sin(t * Math.PI); });
+      if (scene === "graduation") tween(420, function (t) { cap.setAttribute("transform", "translate(0 " + lerp(-16, 0, t).toFixed(2) + ")"); }, easeOutBack);
+      if (scene === "football") tween(600, function (t) { setBall(BALL.x, BALL.y - 14 * Math.abs(Math.cos(t * Math.PI * 1.5)) * (1 - t), 0); }, function (t) { return t; });
     }
     var api = {
       show: function (name, animate) {
-        showProp(name);
+        if (!name) return;
         clearTimeout(reactTimer);
-        if (animate) reactTimer = setTimeout(function () { react(name); }, 180); // only the photo you settle on
+        if (!animate || !motionOK() || busy) { apply(name); setFlip(1); return; }
+        if (name === scene && !flipping) return;
+        flipTo(name);
+        reactTimer = setTimeout(react, 560);
       }
     };
 
-    // Rest when the hero is off screen or the tab is hidden.
     function setActive(on) {
       active = on && !document.hidden;
       if (active) { scheduleBlink(); kick(); } else { clearTimeout(blinkTimer); }
     }
     var visible = true;
     if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        visible = entries[0].isIntersecting; setActive(visible);
-      }).observe(root);
+      new IntersectionObserver(function (entries) { visible = entries[0].isIntersecting; setActive(visible); }).observe(root);
     }
     document.addEventListener("visibilitychange", function () { setActive(visible); });
-    reduceMotion.addEventListener && reduceMotion.addEventListener("change", function () { setPupils(restGaze.x, restGaze.y); setActive(visible); });
+    reduceMotion.addEventListener && reduceMotion.addEventListener("change", function () { setPupils(restGaze.x, restGaze.y); setChars(0); setActive(visible); });
     setActive(true);
     return api;
   }
@@ -226,7 +337,7 @@
       var leaving = imgs[front];
       front = (front + step + n) % n;
       render();
-      if (me) me.show(imgs[front].getAttribute("data-prop"), true);
+      if (me) me.show(imgs[front].getAttribute("data-scene"), true);
       if (!motionOK()) return;
       if (step > 0) {
         animateCard(leaving, [
@@ -300,7 +411,7 @@
     controls.hidden = false;
     root.classList.add("is-ready");
     render();
-    if (me) me.show(imgs[front].getAttribute("data-prop"), false);
+    if (me) me.show(imgs[front].getAttribute("data-scene"), false);
   }
 
   /* Rally demo ------------------------------------------------------------ */

@@ -948,20 +948,43 @@ main:focus { outline: none; }
 
 .mini-me {
   grid-area: me;
+  position: relative;
+  z-index: 5; /* tricks (cap toss, confetti) play over the photo stack */
   display: block;
-  width: 132px;
+  width: 156px;
   line-height: 0;
-  border-radius: 12px 12px 0 0;
+  border-radius: 50%;
   -webkit-tap-highlight-color: transparent;
 }
-.mini-me__svg { display: block; width: 100%; height: auto; }
+.mini-me__svg { display: block; width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 10px 14px rgb(28 27 24 / 16%)); }
 .mini-me[role="button"] { cursor: pointer; }
-.mini-me:focus-visible { outline-offset: 2px; }
-.mm-prop { opacity: 0; transition: opacity 0.2s ease; }
-.mm-prop.is-on { opacity: 1; }
+.mini-me:focus-visible { outline-offset: 4px; }
+.mini-me [data-on] { opacity: 0; transition: opacity 0.18s ease; }
+.mini-me [data-on].is-on { opacity: 1; }
+.mm-mouth, .mm-mouth-open { transition: opacity 0.1s ease; }
+.mm2-bubble {
+  position: absolute; left: 62%; bottom: 84%; z-index: 6;
+  padding: 0.4rem 0.7rem;
+  font: 600 0.82rem/1.1 var(--font-body);
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1.5px solid var(--ink);
+  border-radius: 999px 999px 999px 4px;
+  box-shadow: 3px 3px 0 var(--accent);
+  opacity: 0;
+  transform: translateY(6px) scale(0.85);
+  transform-origin: 0 100%;
+  pointer-events: none;
+}
+.mm2-bubble.is-on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .mm2-bubble { transition: opacity 0.18s ease, transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1); }
+}
 @media (max-width: 559px) {
-  .mini-me { width: 104px; }
+  .mini-me { width: 120px; }
   .photo-stack { column-gap: 0.75rem; }
+  .mm2-bubble { font-size: 0.75rem; }
 }
 
 /* Rally demo */
