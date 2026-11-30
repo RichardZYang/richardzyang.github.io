@@ -22,6 +22,173 @@
     el.addEventListener("pointercancel", function () { startX = null; });
   }
 
+  /* Tiny tween helper (no animation library needed) ----------------------- */
+  function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+  function easeOutBack(t) { var c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); }
+  function tween(dur, update, ease) {
+    ease = ease || easeInOut;
+    return new Promise(function (resolve) {
+      var start = null;
+      function frame(now) {
+        if (start === null) start = now;
+        var t = Math.min(1, (now - start) / dur);
+        update(ease(t));
+        if (t < 1) requestAnimationFrame(frame); else resolve();
+      }
+      requestAnimationFrame(frame);
+    });
+  }
+  function lerp(a, b, t) { return a + (b - a) * t; }
+
+  /* Mini Richard ---------------------------------------------------------- */
+  function miniMe(root) {
+    var svg = root.querySelector("svg");
+    var head = root.querySelector(".mm-head");
+    var eyes = root.querySelector(".mm-eyes");
+    var pupils = root.querySelector(".mm-pupils");
+    var arm = root.querySelector(".mm-arm");
+    var mouth = root.querySelector(".mm-mouth");
+    var mouthOpen = root.querySelector(".mm-mouth-open");
+    var flash = root.querySelector(".mm-flash");
+    var props = {};
+    Array.prototype.forEach.call(root.querySelectorAll("[data-prop]"), function (g) { props[g.getAttribute("data-prop")] = g; });
+
+    var active = true, waving = false, blinkTimer = null, reactTimer = null;
+    var restGaze = { x: 0.5, y: -1 };       // glancing up at the photos
+    var gaze = { x: restGaze.x, y: restGaze.y }, target = { x: restGaze.x, y: restGaze.y };
+    var lastPointer = 0, rafId = null;
+
+    function setPupils(x, y) { pupils.setAttribute("transform", "translate(" + x.toFixed(2) + " " + y.toFixed(2) + ")"); }
+    function setArm(a) { arm.setAttribute("transform", a ? "rotate(" + a.toFixed(1) + " 91 109)" : ""); }
+    function setHead(a) { head.setAttribute("transform", a ? "rotate(" + a.toFixed(2) + " 60 84)" : ""); }
+    function setMouth(open) { mouth.style.opacity = open ? 0 : 1; mouthOpen.style.opacity = open ? 1 : 0; }
+    setPupils(gaze.x, gaze.y);
+
+    // Eyes follow the pointer, a couple of units at most.
+    function loop() {
+      rafId = null;
+      if (!active) return;
+      if (Date.now() - lastPointer > 4000) { target.x = restGaze.x; target.y = restGaze.y; }
+      gaze.x = lerp(gaze.x, target.x, 0.18);
+      gaze.y = lerp(gaze.y, target.y, 0.18);
+      setPupils(gaze.x, gaze.y);
+      if (Math.abs(gaze.x - target.x) > 0.01 || Math.abs(gaze.y - target.y) > 0.01) rafId = requestAnimationFrame(loop);
+    }
+    function kick() { if (!rafId && active && motionOK()) rafId = requestAnimationFrame(loop); }
+    function onPointer(e) {
+      if (!active || !motionOK()) return;
+      var r = svg.getBoundingClientRect();
+      var cx = r.left + r.width * (80 / 140), cy = r.top + r.height * (62 / 128); // between the eyes
+      var dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1;
+      var reach = Math.min(1, d / 260);
+      target.x = (dx / d) * 1.9 * reach;
+      target.y = (dy / d) * 1.3 * reach;
+      lastPointer = Date.now();
+      kick();
+    }
+    window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onPointer, { passive: true });
+
+    // Blinking, now and then.
+    function blink() {
+      return tween(150, function (t) {
+        var s = 1 - 0.9 * Math.sin(t * Math.PI);
+        eyes.setAttribute("transform", "translate(0 57.4) scale(1 " + s.toFixed(3) + ") translate(0 -57.4)");
+      }, function (t) { return t; }).then(function () { eyes.removeAttribute("transform"); });
+    }
+    function scheduleBlink() {
+      clearTimeout(blinkTimer);
+      if (!active || !motionOK()) return;
+      blinkTimer = setTimeout(function () {
+        blink().then(function () {
+          if (Math.random() < 0.2) return new Promise(function (r) { setTimeout(r, 120); }).then(blink);
+        }).then(scheduleBlink);
+      }, 2600 + Math.random() * 3800);
+    }
+
+    // A wave: raise, two small shakes, lower.
+    function wave() {
+      if (waving) return;
+      waving = true;
+      setMouth(true);
+      if (!motionOK()) {
+        setArm(-145);
+        setTimeout(function () { setArm(0); setMouth(false); waving = false; }, 1100);
+        return;
+      }
+      target.x = 0; target.y = 0; lastPointer = Date.now(); kick();
+      var a = 0;
+      tween(320, function (t) { a = lerp(0, -150, t); setArm(a); setHead(lerp(0, -3, t)); }, easeOutBack)
+        .then(function () { return tween(170, function (t) { setArm(lerp(-150, -128, t)); }); })
+        .then(function () { return tween(170, function (t) { setArm(lerp(-128, -152, t)); }); })
+        .then(function () { return tween(170, function (t) { setArm(lerp(-152, -130, t)); }); })
+        .then(function () { return tween(170, function (t) { setArm(lerp(-130, -148, t)); }); })
+        .then(function () { return tween(380, function (t) { setArm(lerp(-148, 0, t)); setHead(lerp(-3, 0, t)); }); })
+        .then(function () { setArm(0); setHead(0); setMouth(false); waving = false; });
+    }
+    root.setAttribute("role", "button");
+    root.setAttribute("tabindex", "0");
+    root.setAttribute("aria-label", "Mini Richard, an illustrated me. Press to wave hello.");
+    root.addEventListener("click", wave);
+    root.addEventListener("keydown", function (e) {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); wave(); }
+    });
+
+    // React to the photo in front: show its prop, with a small gesture.
+    function showProp(name) {
+      Object.keys(props).forEach(function (k) {
+        props[k].classList.toggle("is-on", k === name);
+        props[k].removeAttribute("transform");
+      });
+    }
+    function react(name) {
+      var g = props[name];
+      if (!g || !active || !motionOK()) return;
+      target.x = restGaze.x; target.y = restGaze.y - 0.3; lastPointer = 0; kick();
+      if (!waving) tween(520, function (t) { setHead(Math.sin(t * Math.PI) * 4); });
+      if (name === "sport") {
+        tween(700, function (t) {
+          var y = -16 * Math.abs(Math.cos(t * Math.PI * 1.5)) * (1 - t);
+          g.setAttribute("transform", "translate(0 " + y.toFixed(2) + ")");
+        }, function (t) { return t; });
+      } else if (name === "cap") {
+        tween(420, function (t) {
+          g.setAttribute("transform", "translate(0 " + lerp(-14, 0, t).toFixed(2) + ")");
+        }, easeOutBack);
+      } else if (name === "camera") {
+        tween(300, function (t) {
+          var s = lerp(0.82, 1, t);
+          g.setAttribute("transform", "translate(51 114) scale(" + s.toFixed(3) + ") translate(-51 -114)");
+        }, easeOutBack).then(function () {
+          return tween(380, function (t) { flash.setAttribute("opacity", (Math.sin(t * Math.PI) * 0.9).toFixed(2)); });
+        });
+      }
+    }
+    var api = {
+      show: function (name, animate) {
+        showProp(name);
+        clearTimeout(reactTimer);
+        if (animate) reactTimer = setTimeout(function () { react(name); }, 180); // only the photo you settle on
+      }
+    };
+
+    // Rest when the hero is off screen or the tab is hidden.
+    function setActive(on) {
+      active = on && !document.hidden;
+      if (active) { scheduleBlink(); kick(); } else { clearTimeout(blinkTimer); }
+    }
+    var visible = true;
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].isIntersecting; setActive(visible);
+      }).observe(root);
+    }
+    document.addEventListener("visibilitychange", function () { setActive(visible); });
+    reduceMotion.addEventListener && reduceMotion.addEventListener("change", function () { setPupils(restGaze.x, restGaze.y); setActive(visible); });
+    setActive(true);
+    return api;
+  }
+
   /* Hero photo stack ------------------------------------------------------ */
   function photoStack(root) {
     var imgs = Array.prototype.slice.call(root.querySelectorAll(".photo-stack__img"));
@@ -30,42 +197,110 @@
     var caption = root.querySelector(".photo-stack__caption");
     var count = root.querySelector(".photo-stack__count");
     var controls = root.querySelector(".photo-stack__controls");
-    var front = 0, busy = false;
+    var meEl = root.querySelector("[data-mini-me]");
+    var me = meEl ? miniMe(meEl) : null;
+    var n = imgs.length, front = 0;
 
+    // One source of truth: the index. Photo order, caption, counter and the
+    // avatar's prop are all set from it in the same step.
     function render() {
       imgs.forEach(function (img, i) {
-        var pos = (i - front + imgs.length) % imgs.length;
+        var pos = (i - front + n) % n;
         img.setAttribute("data-pos", String(pos));
-        if (pos === 0) img.removeAttribute("aria-hidden");
-        else img.setAttribute("aria-hidden", "true");
-        if (pos === 1) img.loading = "eager";
+        if (pos === 0) img.removeAttribute("aria-hidden"); else img.setAttribute("aria-hidden", "true");
+        if (pos <= 1) img.loading = "eager";
       });
       caption.textContent = imgs[front].getAttribute("data-caption");
-      count.textContent = (front + 1) + " / " + imgs.length;
+      count.textContent = (front + 1) + " / " + n;
     }
 
-    function go(step) {
-      if (busy) return;
-      var leaving = imgs[front];
-      var next = function () {
-        front = (front + step + imgs.length) % imgs.length;
-        leaving.classList.remove("is-flung", "is-flung-back");
-        render();
-      };
-      if (!motionOK()) { next(); return; }
-      busy = true;
-      leaving.classList.add(step > 0 ? "is-flung" : "is-flung-back");
-      setTimeout(function () { next(); setTimeout(function () { busy = false; }, 120); }, 230);
+    function animateCard(img, frames) {
+      img.getAnimations().forEach(function (a) { a.cancel(); });
+      img.classList.add("is-animating");
+      var anim = img.animate(frames, { duration: 440, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" });
+      anim.onfinish = anim.oncancel = function () { img.classList.remove("is-animating"); };
     }
+
+    function go(step, fromTransform) {
+      imgs.forEach(function (img) { img.getAnimations().forEach(function (a) { a.cancel(); }); img.style.transform = ""; img.classList.remove("is-dragging"); });
+      var leaving = imgs[front];
+      front = (front + step + n) % n;
+      render();
+      if (me) me.show(imgs[front].getAttribute("data-prop"), true);
+      if (!motionOK()) return;
+      if (step > 0) {
+        animateCard(leaving, [
+          { transform: fromTransform || "scale(0.9)", opacity: 1 },
+          { transform: "translate(-4%, -1%) rotate(-5deg) scale(0.88)", opacity: 0, offset: 0.45 },
+          { transform: "scale(0.84)", opacity: 0 }
+        ]);
+      } else {
+        var entering = imgs[front];
+        animateCard(entering, [
+          { transform: "translate(4%, -1%) rotate(5deg) scale(0.88)", opacity: 0 },
+          { transform: "scale(0.9)", opacity: 1 }
+        ]);
+      }
+    }
+
+    // Drag or swipe the front card. Vertical scrolling is left to the browser.
+    var drag = null, suppressClick = false;
+    frame.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      drag = { x: e.clientX, y: e.clientY, dx: 0, id: e.pointerId, moved: false };
+    });
+    frame.addEventListener("pointermove", function (e) {
+      if (!drag || e.pointerId !== drag.id) return;
+      var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+      if (!drag.moved) {
+        if (Math.abs(dy) > 10 && Math.abs(dy) > Math.abs(dx)) { drag = null; return; } // a scroll
+        if (Math.abs(dx) < 6) return;
+        drag.moved = true;
+        try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+      }
+      drag.dx = dx;
+      if (!motionOK()) return;
+      var w = frame.clientWidth, max = w * 0.025;
+      var vis = max * Math.tanh(dx / (max * 4)); // gentle resistance keeps the card in bounds
+      var card = imgs[front];
+      card.classList.add("is-dragging");
+      card.style.transform = "translateX(" + vis.toFixed(1) + "px) rotate(" + (vis / w * 20).toFixed(2) + "deg) scale(0.9)";
+    });
+    function endDrag(e) {
+      if (!drag || (e && e.pointerId !== drag.id)) return;
+      var d = drag; drag = null;
+      var card = imgs[front];
+      if (!d.moved) return;
+      suppressClick = true;
+      setTimeout(function () { suppressClick = false; }, 0);
+      if (Math.abs(d.dx) > 40) {
+        go(d.dx < 0 ? 1 : -1, card.style.transform || null);
+      } else {
+        card.classList.remove("is-dragging");
+        card.style.transform = "";
+      }
+    }
+    frame.addEventListener("pointerup", endDrag);
+    frame.addEventListener("pointercancel", function (e) {
+      if (!drag) return;
+      drag = null;
+      imgs[front].classList.remove("is-dragging");
+      imgs[front].style.transform = "";
+    });
+    frame.addEventListener("click", function () { if (!suppressClick) go(1); });
+    imgs.forEach(function (img) { img.draggable = false; });
 
     root.querySelector("[data-stack-next]").addEventListener("click", function () { go(1); });
     root.querySelector("[data-stack-prev]").addEventListener("click", function () { go(-1); });
-    frame.addEventListener("click", function () { go(1); });
-    onSwipe(frame, function (dir) { go(dir < 0 ? 1 : -1); });
+    controls.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowRight") { e.preventDefault(); go(1); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); go(-1); }
+    });
 
     controls.hidden = false;
     root.classList.add("is-ready");
     render();
+    if (me) me.show(imgs[front].getAttribute("data-prop"), false);
   }
 
   /* Rally demo ------------------------------------------------------------ */
@@ -193,32 +428,6 @@
     root.hidden = false;
   }
 
-  /* Post strip ------------------------------------------------------------ */
-  function postStrip(root) {
-    var track = root.querySelector("[data-strip-track]");
-    var nav = root.querySelector(".post-strip__nav");
-    var prev = root.querySelector("[data-strip-prev]");
-    var next = root.querySelector("[data-strip-next]");
-    function step() {
-      var card = track.querySelector(".strip-card");
-      return card ? card.getBoundingClientRect().width + 16 : 240;
-    }
-    function sync() {
-      var max = track.scrollWidth - track.clientWidth - 2;
-      nav.hidden = max <= 0;
-      prev.disabled = track.scrollLeft <= 2;
-      next.disabled = track.scrollLeft >= max;
-    }
-    function move(dir) {
-      track.scrollBy({ left: dir * step() * 2, behavior: motionOK() ? "smooth" : "auto" });
-    }
-    prev.addEventListener("click", function () { move(-1); });
-    next.addEventListener("click", function () { move(1); });
-    track.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    sync();
-  }
-
   /* Screenshot lightbox --------------------------------------------------- */
   function lightbox(groups) {
     var imgs = [];
@@ -287,7 +496,6 @@
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll("[data-photo-stack]"), photoStack);
     Array.prototype.forEach.call(document.querySelectorAll("[data-rally-demo]"), rallyDemo);
-    Array.prototype.forEach.call(document.querySelectorAll("[data-post-strip]"), postStrip);
     var groups = document.querySelectorAll("[data-lightbox]");
     if (groups.length) lightbox(Array.prototype.slice.call(groups));
   }
