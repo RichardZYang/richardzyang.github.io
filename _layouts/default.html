@@ -16,6 +16,7 @@
   {%- if page.preload_image %}
   <link rel="preload" as="image" href="{{ page.preload_image | relative_url }}">
   {%- endif %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
   {% include structured-data.html %}
 </head>
 <body class="{{ page.body_class }}">

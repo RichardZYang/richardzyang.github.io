@@ -1,0 +1,28 @@
+{%- comment -%}
+A swipeable strip of recent posts for the homepage. Text sits below each
+cover so it never clashes with captions burnt into the video frame.
+{%- endcomment -%}
+<div class="post-strip" data-post-strip>
+  <div class="post-strip__head">
+    <h3 class="post-strip__title" id="recent-posts">Recent posts</h3>
+    <div class="post-strip__nav" hidden>
+      <button type="button" class="round-button round-button--back" data-strip-prev aria-label="Previous posts">{% include icon.html name="arrow" %}</button>
+      <button type="button" class="round-button" data-strip-next aria-label="More posts">{% include icon.html name="arrow" %}</button>
+    </div>
+  </div>
+  <ul class="post-strip__track" tabindex="0" aria-labelledby="recent-posts" data-strip-track>
+    {%- for post in include.posts %}
+    {%- assign platform = 'Instagram' -%}{%- if post.platform == 'tiktok' -%}{%- assign platform = 'TikTok' -%}{%- endif %}
+    <li class="strip-card">
+      <a class="strip-card__link" href="{{ post.url }}" rel="noopener">
+        <span class="strip-card__media">
+          <img src="{{ post.image | relative_url }}" alt="" loading="lazy" decoding="async"{% if post.image_width %} width="{{ post.image_width }}" height="{{ post.image_height }}"{% endif %}{% if post.image_position %} style="object-position: {{ post.image_position }}"{% endif %}>
+          <span class="strip-card__badge">{% include icon.html name=post.platform %}{% if post.kind == "photo" %}Photos{% else %}Video{% endif %}</span>
+        </span>
+        <span class="strip-card__meta">{{ post.theme }}{% if post.date %} · {{ post.date }}{% endif %}</span>
+        <span class="strip-card__title">{{ post.title }}<span class="visually-hidden"> (opens on {{ platform }})</span></span>
+      </a>
+    </li>
+    {%- endfor %}
+  </ul>
+</div>

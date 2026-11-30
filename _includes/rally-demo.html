@@ -1,0 +1,34 @@
+{%- comment -%}
+A small, self-contained version of Rally's availability poll for the homepage.
+Sample data only: nothing is sent anywhere. Hidden until assets/js/site.js
+builds it; without JavaScript the screenshots above show instead.
+{%- endcomment -%}
+<div class="rally-demo" data-rally-demo hidden>
+  <div class="rally-demo__card">
+    <div class="rally-demo__head">
+      <div>
+        <p class="rally-demo__kicker">Try it · sample data</p>
+        <h3 class="rally-demo__title">Futsal with the boys</h3>
+      </div>
+      <p class="rally-demo__who"><span data-demo-total>6</span> people · 5 have answered</p>
+    </div>
+
+    <div class="rally-demo__poll" data-demo-poll>
+      <p class="rally-demo__ask" id="demo-ask">When are you free? Tap your times.</p>
+      <div class="rally-demo__grid" role="group" aria-labelledby="demo-ask" data-demo-grid></div>
+      <p class="rally-demo__status" data-demo-status aria-live="polite"></p>
+      <div class="rally-demo__actions">
+        <button type="button" class="button button--rally" data-demo-lock>Lock it in</button>
+      </div>
+    </div>
+
+    <div class="rally-demo__locked" data-demo-locked hidden tabindex="-1">
+      <p class="rally-demo__badge">It's locked in</p>
+      <p class="rally-demo__when" data-demo-when></p>
+      <p class="rally-demo__where">Sample venue · Indoor courts</p>
+      <p class="rally-demo__going" data-demo-going></p>
+      <button type="button" class="rally-demo__reset" data-demo-reset>Start again</button>
+    </div>
+  </div>
+  <p class="rally-demo__note">A simplified version of Rally's poll. The names and answers are made up, and nothing you tap leaves this page.</p>
+</div>
