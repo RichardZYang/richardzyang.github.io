@@ -53,7 +53,6 @@
     var arm = root.querySelector(".mm-arm");
     var mouth = root.querySelector(".mm-mouth");
     var mouthOpen = root.querySelector(".mm-mouth-open");
-    var flash = root.querySelector(".mm2-flash");
     var ball = root.querySelector(".mm2-ball__body");
     var ballShadow = root.querySelector(".mm2-ball ellipse");
     var cap = root.querySelector(".mm2-cap");
@@ -63,7 +62,7 @@
     var bubble = root.querySelector(".mm2-bubble");
     var toggles = Array.prototype.slice.call(root.querySelectorAll("[data-on]"));
     var NS = "http://www.w3.org/2000/svg";
-    var LINES = { busan: "G'day!", football: "Who's in?", sneakers: "Grail spotted!", graduation: "Hats off!" };
+    var LINES = { busan: "G'day!", football: "Who's in?", graduation: "Hats off!" };
 
     var scene = root.getAttribute("data-scene") || "busan";
     var active = true, busy = false, blinkTimer = null, reactTimer = null, bubbleTimer = null;
@@ -196,21 +195,22 @@
         .then(function () { ball.removeAttribute("transform"); ballShadow.setAttribute("opacity", ".25"); lift = 0; setHead(0); });
     }
 
-    // Camera up, flash, sparkles
-    function snap() {
-      return tween(260, function (t) {
-        camera.setAttribute("transform", "translate(0 " + lerp(0, -5, t).toFixed(2) + ") translate(60 116) scale(" + lerp(1, 1.12, t).toFixed(3) + ") translate(-60 -116)");
-      }, easeOutBack)
-        .then(function () {
-          return tween(520, function (t) {
-            flash.setAttribute("opacity", (t < 0.15 ? t / 0.15 * 0.95 : 0.95 * (1 - (t - 0.15) / 0.85)).toFixed(2));
-            sparkles.setAttribute("opacity", Math.sin(t * Math.PI).toFixed(2));
-            var s = lerp(0.4, 1.3, t);
-            sparkles.setAttribute("transform", "translate(80 100) scale(" + s.toFixed(2) + ") translate(-80 -100)");
-          }, function (t) { return t; });
-        })
-        .then(function () { return tween(300, function (t) { camera.setAttribute("transform", "translate(0 " + lerp(-5, 0, t).toFixed(2) + ")"); }); })
-        .then(function () { camera.removeAttribute("transform"); flash.setAttribute("opacity", "0"); sparkles.setAttribute("opacity", "0"); });
+    // Fit check: the badge spins and comes back in the next outfit.
+    var FITS = ["Cosy hoodie", "Varsity jacket", "Red track jacket", "All black"];
+    var fit = 0;
+    function sparkle() {
+      return tween(620, function (t) {
+        sparkles.setAttribute("opacity", Math.sin(t * Math.PI).toFixed(2));
+        var s = lerp(0.5, 1.25, t);
+        sparkles.setAttribute("transform", "translate(80 100) scale(" + s.toFixed(2) + ") translate(-80 -100)");
+      }, function (t) { return t; }).then(function () { sparkles.setAttribute("opacity", "0"); });
+    }
+    function fitCheck() {
+      fit = (fit + 1) % FITS.length;
+      if (!motionOK()) { apply(scene); return Promise.resolve(); }
+      return tween(170, function (t) { setFlip(1 - t); lift = -4 * t; }, function (t) { return t * t; })
+        .then(function () { apply(scene); sparkle(); return tween(380, function (t) { setFlip(t); lift = -4 * (1 - t); }, easeOutBack); })
+        .then(function () { setFlip(1); lift = 0; return tween(300, function (t) { setHead(Math.sin(t * Math.PI * 2) * 3); }); });
     }
 
     // Cap toss, with confetti
@@ -235,17 +235,22 @@
       if (busy) return;
       busy = true;
       setMouth(true);
-      say(LINES[scene] || "Hey!");
       var done = function () { setMouth(false); setArm(0); setHead(0); busy = false; };
+      if (scene === "sneakers") {
+        say("Fit check: " + FITS[(fit + 1) % FITS.length], 1600);
+        fitCheck().then(function () { setTimeout(done, motionOK() ? 0 : 900); }, done);
+        return;
+      }
+      say(LINES[scene] || "Hey!");
       if (!motionOK()) { setArm(-145); setTimeout(done, 1400); return; }
       target.x = 0; target.y = 0; lastPointer = Date.now();
-      var run = scene === "football" ? keepyUppy() : scene === "sneakers" ? snap() : scene === "graduation" ? capToss() : wave();
+      var run = scene === "football" ? keepyUppy() : scene === "graduation" ? capToss() : wave();
       if (scene === "busan") confetti(112, 72);
       run.then(done, done);
     }
     root.setAttribute("role", "button");
     root.setAttribute("tabindex", "0");
-    root.setAttribute("aria-label", "Mini Richard, an illustrated me. Press for a trick.");
+    root.setAttribute("aria-label", "Mini Richard, an illustrated me. Press for a trick, or a change of outfit on the sneaker photo.");
     root.addEventListener("click", trick);
     root.addEventListener("keydown", function (e) {
       if (e.key === "Enter" || e.key === " ") { e.preventDefault(); trick(); }
@@ -256,7 +261,8 @@
       scene = name;
       root.setAttribute("data-scene", name);
       toggles.forEach(function (el) {
-        el.classList.toggle("is-on", (" " + el.getAttribute("data-on") + " ").indexOf(" " + name + " ") !== -1);
+        var f = el.getAttribute("data-fit");
+        el.classList.toggle("is-on", (" " + el.getAttribute("data-on") + " ").indexOf(" " + name + " ") !== -1 && (f === null || Number(f) === fit));
       });
       [ball, cap, camera].forEach(function (el) { el.removeAttribute("transform"); });
     }
