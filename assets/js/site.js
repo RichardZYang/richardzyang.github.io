@@ -63,7 +63,7 @@
     var bubble = root.querySelector(".mm2-bubble");
     var toggles = Array.prototype.slice.call(root.querySelectorAll("[data-on]"));
     var NS = "http://www.w3.org/2000/svg";
-    var LINES = { busan: "G'day!", football: "Who's in?", sneakers: "Got the shot!", graduation: "Hats off!" };
+    var LINES = { busan: "G'day!", football: "Who's in?", sneakers: "Grail spotted!", graduation: "Hats off!" };
 
     var scene = root.getAttribute("data-scene") || "busan";
     var active = true, busy = false, blinkTimer = null, reactTimer = null, bubbleTimer = null;
