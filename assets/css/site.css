@@ -1106,3 +1106,13 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: no-preference) {
   .lightbox.is-animated[open] .lightbox__img { animation: demo-lock 0.3s ease; }
 }
+
+/* Desktop hero fits the first screen: on shorter laptop screens the padding,
+   heading and photo frame scale with the viewport height as well as width. */
+@media (min-width: 900px) {
+  .hero { padding-top: max(1.25rem, min(clamp(2.75rem, 2rem + 4vw, 6rem), calc(9svh - 1.5rem))); }
+  .hero__title { font-size: min(clamp(2.6rem, 1.6rem + 5.2vw, 5.4rem), 11svh); }
+  /* Narrow the whole figure (not just the frame) so photo, badge and rule stay aligned */
+  .hero__photo.photo-stack { width: 100%; max-width: max(256px, calc((100svh - 270px) * 0.8)); justify-self: center; }
+  .mini-me { width: 132px; margin-top: -22px; }
+}
